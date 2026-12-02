@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TechBinder 2026 · AgroTech 9169 · Woody</title>
+<style>
+:root{--accent:#3f9b3f;--bg:#f6f5ef;--surface:#fff;--text:#1e2a1e;--muted:#5d6b5d;--line:#dcdccf;--radius:14px;--font:"Segoe UI",system-ui,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121712;--surface:#1b231b;--text:#e8efe6;--muted:#9bab98;--line:#2b362b}}
+:root[data-theme="dark"]{--bg:#121712;--surface:#1b231b;--text:#e8efe6;--muted:#9bab98;--line:#2b362b}
+html{scroll-behavior:smooth;scroll-padding-top:calc(70px + env(safe-area-inset-top,0px))}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.65}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--surface);z-index:30}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:1px solid var(--line);display:flex;gap:16px;align-items:center;padding:10px 20px;overflow-x:auto}
+header b{color:var(--accent);white-space:nowrap}
+header a{color:var(--muted);text-decoration:none;font-size:.9rem;white-space:nowrap}
+header a:hover{color:var(--accent)}
+main{max-width:980px;margin:0 auto;padding:0 20px 80px}
+section{padding:56px 0 8px}
+h1{font-size:clamp(2.2rem,6vw,3.8rem);line-height:1.1;margin:0 0 12px}
+h2{font-size:1.8rem;margin:0 0 6px}
+h2::before{content:"";display:block;width:44px;height:5px;border-radius:3px;background:var(--accent);margin-bottom:10px}
+h3{margin:0 0 6px;color:var(--accent)}
+.lead{font-size:1.15rem;color:var(--muted);max-width:660px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.card p{margin:0;color:var(--muted)}
+.ph{aspect-ratio:16/9;border-radius:var(--radius);border:2px dashed var(--line);background:var(--surface) center/cover;display:grid;place-items:center;color:var(--muted);font-size:.9rem;margin-top:14px}
+.hero{padding-top:70px}
+.tag{display:inline-block;background:var(--accent);color:#fff;border-radius:99px;padding:2px 12px;font-size:.8rem}
+.step{border-left:4px solid var(--accent);padding:2px 0 2px 16px;margin-top:22px}
+.toolbar{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;max-width:92vw}
+.toolbar button,.toolbar label{font:inherit;font-size:.85rem;background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:99px;padding:7px 14px;cursor:pointer;box-shadow:0 2px 8px #0003;display:flex;align-items:center;gap:6px}
+.toolbar input[type=color]{width:24px;height:24px;border:0;padding:0;background:none}
+.editing [contenteditable]{outline:1px dashed var(--accent);outline-offset:3px;border-radius:4px}
+.editing .ph{cursor:pointer;border-color:var(--accent)}
+.editing .card:hover .del{display:block}
+.ins{background:var(--accent);margin-right:6px}
+.addc{display:none;margin-top:14px;font:inherit;font-size:.9rem;background:none;color:var(--accent);border:2px dashed var(--accent);border-radius:var(--radius);padding:8px 16px;cursor:pointer}
+.editing .addc{display:inline-block}
+.del{display:none;float:right;border:0;background:#c0392b;color:#fff;border-radius:6px;cursor:pointer}
+[hidden]{display:none!important}
+.modal{position:fixed;inset:0;z-index:60;background:#000a;display:flex;align-items:center;justify-content:center;padding:20px}
+.modal>div{background:var(--surface);border-radius:var(--radius);padding:18px;width:min(720px,100%)}
+.modal textarea{width:100%;height:45vh;font:12px monospace;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:8px}
+.modal button{font:inherit;margin:8px 8px 0 0;padding:7px 14px;border-radius:99px;border:1px solid var(--line);background:var(--accent);color:#fff;cursor:pointer}
+footer{text-align:center;color:var(--muted);padding:30px}
+</style>
+</head>
+<body>
+<header id="nav"></header>
+<main id="app"></main>
+<div class="toolbar">
+  <button id="bEdit">✏️ Editar</button>
+  <label>🎨 Cor <input type="color" id="cAccent" value="#3f9b3f"></label>
+  <button id="bTheme">🌗 Tema</button>
+  <button id="bExp">📤 Exportar</button>
+  <button id="bReset">↺ Redefinir</button>
+</div>
+<input type="file" id="file" accept="image/*" hidden>
+<div class="modal" id="exp" hidden><div><h3>Exportar o site com suas edições</h3><p>Copie todo o código abaixo, cole num arquivo chamado <b>index.html</b> e suba no Netlify Drop ou no GitHub Pages.</p><textarea id="expT" readonly></textarea><button id="expC">Copiar tudo</button><button id="expX">Fechar</button></div></div>
+<script>
+/* ===== CONTEÚDO: edite aqui ou clique em “Editar” na página ===== */
+const SITE = {
+  team:"AgroTech 9169", robot:"Woody", year:"2026",
+  tagline:"Um robô de MDF feito para testar, errar e aprender rápido.",
+  sections:[
+    {id:"equipe",title:"A equipe",lead:"Quem somos, de onde viemos e o que nos move.",
+      cards:[["Quem somos","Conte aqui a história da AgroTech 9169: cidade, escola, ano de fundação."],["Missão","Aprender engenharia na prática e inspirar o agro tecnológico."],["Membros","Capitão, mecânica, eletrônica, programação, mídia e mentores."],["Patrocinadores","Liste apoiadores e parceiros da equipe."]]},
+    {id:"woody",title:"Conheça o Woody",lead:"Protótipo em MDF, pensado para validar ideias antes da versão final.",
+      cards:[["Por que MDF?","Barato, fácil de cortar a laser e de refazer em poucas horas."],["Função","Testar mecanismos, dimensões e estratégia de jogo."],["Ficha técnica","Peso, dimensões, motores, controlador, bateria."]]},
+    {id:"inicio",title:"Início · Ideia e projeto",lead:"Como o Woody nasceu.",steps:[["Brainstorm","Ideias iniciais, análise do desafio e lista de requisitos."],["Esboços e CAD","Primeiros desenhos, modelagem 3D e escolha de materiais."]]},
+    {id:"meio",title:"Meio · Construção",lead:"Da prancha de MDF ao robô de pé.",steps:[["Corte e montagem","Corte a laser, encaixes, colagem e primeiros ajustes."],["Eletrônica e código","Ligação dos motores, sensores e primeiros testes de programação."]]},
+    {id:"fim",title:"Fim · Testes e aprendizados",lead:"O que deu certo, o que quebrou e o que muda no robô final.",steps:[["Resultados dos testes","Dados, vídeos e falhas encontradas."],["Lições aprendidas","O que levamos do Woody para a próxima versão."]]}
+  ],
+  subs:[
+    {id:"sub-drivetrain",title:"Drivetrain",text:"Tipo de tração, motores, rodas, relação de transmissão e por que escolhemos assim."},
+    {id:"sub-mecanismo",title:"Mecanismo principal",text:"Intake, braço, garra ou o que o Woody usa para cumprir as tarefas."},
+    {id:"sub-eletronica",title:"Eletrônica",text:"Controlador, sensores, bateria e organização dos cabos."},
+    {id:"sub-software",title:"Software",text:"Linguagem, autônomo, controle manual e lógica geral."}
+  ]
+};
+/* ================================================================ */
+const $=s=>document.querySelector(s), app=$("#app"), KEY="techbinder-9169-v1";
+const ph=l=>`<div class="ph" data-img>📷 ${l}</div>`;
+const card=(t,p)=>`<div class="card"><button class="del" title="Remover">✕</button><button class="del ins" title="Novo card logo depois deste">＋</button><h3 contenteditable="false" data-e>${t}</h3><p data-e>${p}</p></div>`;
+function build(){
+  const nav=[["equipe","Equipe"],["woody","Woody"],["inicio","Início"],["meio","Meio"],["fim","Fim"],["sub-drivetrain","Subsistemas"]];
+  $("#nav").innerHTML=`<b>TechBinder ${SITE.year}</b>`+nav.map(n=>`<a href="#${n[0]}">${n[1]}</a>`).join("");
+  let h=`<section class="hero" id="topo"><span class="tag" data-e>TechBinder ${SITE.year}</span><h1 data-e>${SITE.team}<br>apresenta o ${SITE.robot}</h1><p class="lead" data-e>${SITE.tagline}</p>${ph("Foto do Woody (clique no modo Editar)")}</section>`;
+  SITE.sections.forEach(s=>{
+    h+=`<section id="${s.id}"><h2 data-e>${s.title}</h2><p class="lead" data-e>${s.lead}</p>`;
+    if(s.cards)h+=`<div class="grid">${s.cards.map(c=>card(c[0],c[1])).join("")}</div>`;
+    if(s.steps)h+=s.steps.map(c=>`<div class="step"><h3 data-e>${c[0]}</h3><p data-e>${c[1]}</p></div>`).join("")+ph("Foto ou vídeo da etapa");
+    h+=`<button class="addc">＋ Adicionar card nesta seção</button></section>`;
+  });
+  h+=`<section id="subsistemas"><h2 data-e>Subsistemas</h2><p class="lead" data-e>O robô por dentro, parte por parte.</p></section>`;
+  SITE.subs.forEach(s=>{h+=`<section id="${s.id}"><div class="card"><h3 data-e>${s.title}</h3><p data-e>${s.text}</p>${ph("Imagem do "+s.title)}</div><button class="addc">＋ Adicionar card nesta seção</button></section>`});
+  app.innerHTML=h+`<footer data-e>© ${SITE.year} ${SITE.team} · Feito com MDF e muita persistência</footer>`;
+}
+try{const s=localStorage.getItem(KEY);if(s){const d=JSON.parse(s);app.innerHTML=d.html;if(d.accent)setAccent(d.accent);if(d.theme)document.documentElement.dataset.theme=d.theme}else if(!app.children.length)build()}catch(e){if(!app.children.length)build()}
+ensureButtons();
+function ensureButtons(){
+  if(!$("#nav").children.length){const n=[["equipe","Equipe"],["woody","Woody"],["inicio","In\u00edcio"],["meio","Meio"],["fim","Fim"],["sub-drivetrain","Subsistemas"]];$("#nav").innerHTML=`<b>TechBinder ${SITE.year}</b>`+n.map(x=>`<a href="#${x[0]}">${x[1]}</a>`).join("")}
+  app.querySelectorAll("section").forEach(s=>{if(!s.querySelector(".addc")){const b=document.createElement("button");b.className="addc";b.textContent="\uff0b Adicionar card nesta se\u00e7\u00e3o";s.appendChild(b)}});
+  app.querySelectorAll(".card").forEach(c=>{if(c.querySelector(".del")&&!c.querySelector(".ins")){const b=document.createElement("button");b.className="del ins";b.textContent="\uff0b";c.prepend(b)}});
+}
+function setAccent(c){document.documentElement.style.setProperty("--accent",c);$("#cAccent").value=c}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({html:app.innerHTML,accent:$("#cAccent").value,theme:document.documentElement.dataset.theme||""}))}catch(e){}}
+let editing=false,target=null;
+function toggle(){editing=!editing;document.body.classList.toggle("editing",editing);$("#bEdit").textContent=editing?"💾 Salvar":"✏️ Editar";
+  app.querySelectorAll("[data-e],.card h3,.card p").forEach(e=>e.contentEditable=editing);
+  app.querySelectorAll(".card h3,.card p").forEach(e=>e.setAttribute("data-e",""));
+  if(!editing){app.querySelectorAll("[contenteditable]").forEach(e=>e.removeAttribute("contenteditable"));save()}}
+$("#bEdit").onclick=toggle;
+$("#cAccent").oninput=e=>{setAccent(e.target.value);save()};
+$("#bTheme").onclick=()=>{const r=document.documentElement,d=r.dataset.theme==="dark"||(!r.dataset.theme&&matchMedia("(prefers-color-scheme:dark)").matches);r.dataset.theme=d?"light":"dark";save()};
+$("#bReset").onclick=()=>{if(confirm("Apagar todas as edições e voltar ao conteúdo original?")){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}};
+$("#bExp").onclick=()=>{if(editing)toggle();const c=document.documentElement.cloneNode(true);c.querySelector("#exp").remove();c.querySelector("body").classList.remove("editing");const t=$("#expT");t.value="<!DOCTYPE html>\n"+c.outerHTML;$("#exp").hidden=false;t.select()};
+$("#expC").onclick=()=>{$("#expT").select();try{document.execCommand("copy");$("#expC").textContent="Copiado ✓"}catch(e){}};
+$("#expX").onclick=()=>{$("#exp").hidden=true};
+function add(ref,where){ref.insertAdjacentHTML(where,card("Novo título","Novo texto"));const n=where==="afterend"?ref.nextElementSibling:ref.lastElementChild;n.querySelectorAll("[data-e]").forEach(x=>x.contentEditable=true);n.scrollIntoView({block:"center"})}
+app.addEventListener("click",e=>{
+  if(!editing)return;
+  const t=e.target;
+  if(t.classList.contains("ins")){add(t.closest(".card"),"afterend");return}
+  if(t.classList.contains("del")){t.closest(".card").remove();return}
+  if(t.classList.contains("addc")){let g=t.closest("section").querySelector(".grid");if(!g){g=document.createElement("div");g.className="grid";t.before(g)}add(g,"beforeend");return}
+  const p=e.target.closest(".ph");if(p){target=p;$("#file").click()}});
+$("#file").onchange=e=>{const f=e.target.files[0];if(!f||!target)return;const r=new FileReader();r.onload=()=>{target.style.backgroundImage=`url(${r.result})`;target.style.border="0";target.textContent="";target=null};r.readAsDataURL(f);e.target.value=""};
+</script>
+</body>
+</html>
