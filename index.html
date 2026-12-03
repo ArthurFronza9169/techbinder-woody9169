@@ -26,7 +26,7 @@ h3{margin:0 0 6px;color:var(--accent)}
 .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:18px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
 .card p{margin:0;color:var(--muted)}
-.ph{aspect-ratio:16/9;border-radius:var(--radius);border:2px dashed var(--line);background:var(--surface) center/cover;display:grid;place-items:center;color:var(--muted);font-size:.9rem;margin-top:14px}
+.ph{aspect-ratio:16/9;border-radius:var(--radius);border:2px dashed var(--line);background:var(--surface) center/cover;display:grid;place-items:center;color:var(--muted);font-size:.9rem;margin-top:14px;text-align:center;padding:8px;word-break:break-word}
 .hero{padding-top:70px}
 .tag{display:inline-block;background:var(--accent);color:#fff;border-radius:99px;padding:2px 12px;font-size:.8rem}
 .step{border-left:4px solid var(--accent);padding:2px 0 2px 16px;margin-top:22px}
@@ -66,6 +66,21 @@ model-viewer{display:block;width:100%;height: min(65vh,560px);min-height:320px;b
 .sub-info{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;min-height:100px}
 .sub-info h3{margin:0 0 6px}.sub-info p{margin:0;color:var(--muted)}
 
+/* ===== RECEPTOR UNIVERSAL DE ARQUIVOS ===== */
+.drop{display:grid;place-items:center;text-align:center;gap:4px;padding:34px 16px;margin-top:18px;border:2px dashed var(--accent);border-radius:var(--radius);background:var(--surface);color:var(--muted);cursor:pointer;transition:background .15s}
+.drop.over{background:color-mix(in srgb,var(--accent) 14%,var(--surface))}
+.drop b{color:var(--text)}
+.drop input{display:none}
+.flist{display:grid;gap:8px;margin-top:14px}
+.fitem{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.fitem .meta{color:var(--muted);font-size:.82rem}
+.fitem button,.fitem a{font:inherit;font-size:.82rem;border:1px solid var(--line);border-radius:99px;padding:4px 12px;background:var(--surface);color:var(--text);cursor:pointer;text-decoration:none}
+.fprev{margin-top:14px}
+.fprev .card{overflow:auto}
+.fprev img,.fprev video{max-width:100%;border-radius:10px;display:block}
+.fprev audio{width:100%}
+.fprev object,.fprev iframe{width:100%;height:60vh;border:0;border-radius:10px}
+.fprev pre{margin:8px 0 0;white-space:pre-wrap;word-break:break-word;max-height:50vh;overflow:auto;font:12px/1.5 ui-monospace,Consolas,monospace;background:var(--bg);padding:12px;border-radius:10px}
 </style>
 <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js"></script>
 </head>
@@ -79,8 +94,9 @@ model-viewer{display:block;width:100%;height: min(65vh,560px);min-height:320px;b
   <button id="bExp">📤 Exportar</button>
   <button id="bReset">↺ Redefinir</button>
 </div>
-<input type="file" id="file" accept="image/*" hidden>
-<input type="file" id="modelFile" accept=".glb,.gltf,model/gltf-binary,model/gltf+json" hidden>
+<!-- Sem "accept": aceita QUALQUER tipo de arquivo -->
+<input type="file" id="file" hidden>
+<input type="file" id="modelFile" hidden multiple>
 <div class="modal" id="exp" hidden><div><h3>Exportar o site com suas edições</h3><p>Copie todo o código abaixo, cole num arquivo chamado <b>index.html</b> e suba no Netlify Drop ou no GitHub Pages.</p><textarea id="expT" readonly></textarea><button id="expC">Copiar tudo</button><button id="expX">Fechar</button></div></div>
 <script>
 /* ===== CONTEÚDO: edite aqui ou clique em “Editar” na página ===== */
@@ -105,43 +121,143 @@ const SITE = {
 };
 /* ================================================================ */
 const $=s=>document.querySelector(s), app=$("#app"), KEY="techbinder-9169-v1";
-const ph=l=><div class="ph" data-img>📷 ${l}</div>;
-const card=(t,p)=><div class="card"><button class="del" title="Remover">✕</button><button class="del ins" title="Novo card logo depois deste">＋</button><h3 contenteditable="false" data-e>${t}</h3><p data-e>${p}</p></div>;
+const ph=l=>`<div class="ph" data-img>📷 ${l}</div>`;
+const card=(t,p)=>`<div class="card"><button class="del" title="Remover">✕</button><button class="del ins" title="Novo card logo depois deste">＋</button><h3 contenteditable="false" data-e>${t}</h3><p data-e>${p}</p></div>`;
 function build(){
   const nav=[["equipe","Equipe"],["woody","Woody"],["inicio","Início"],["meio","Meio"],["fim","Fim"],["sub-drivetrain","Subsistemas"]];
-  $("#nav").innerHTML=<b>TechBinder ${SITE.year}</b>+nav.map(n=><a href="#${n[0]}">${n[1]}</a>).join("");
-  let h=<section class="hero" id="topo"><span class="tag" data-e>TechBinder ${SITE.year}</span><h1 data-e>${SITE.team}<br>apresenta o ${SITE.robot}</h1><p class="lead" data-e>${SITE.tagline}</p>${ph("Foto do Woody (clique no modo Editar)")}</section>;
+  $("#nav").innerHTML=`<b>TechBinder ${SITE.year}</b>`+nav.map(n=>`<a href="#${n[0]}">${n[1]}</a>`).join("");
+  let h=`<section class="hero" id="topo"><span class="tag" data-e>TechBinder ${SITE.year}</span><h1 data-e>${SITE.team}<br>apresenta o ${SITE.robot}</h1><p class="lead" data-e>${SITE.tagline}</p>${ph("Foto do Woody (clique no modo Editar)")}</section>`;
   SITE.sections.forEach(s=>{
-    h+=<section id="${s.id}"><h2 data-e>${s.title}</h2><p class="lead" data-e>${s.lead}</p>;
-    if(s.cards)h+=<div class="grid">${s.cards.map(c=>card(c[0],c[1])).join("")}</div>;
-    if(s.steps)h+=s.steps.map(c=><div class="step"><h3 data-e>${c[0]}</h3><p data-e>${c[1]}</p></div>).join("")+ph("Foto ou vídeo da etapa");
-    h+=<button class="addc">＋ Adicionar card nesta seção</button></section>;
+    h+=`<section id="${s.id}"><h2 data-e>${s.title}</h2><p class="lead" data-e>${s.lead}</p>`;
+    if(s.cards)h+=`<div class="grid">${s.cards.map(c=>card(c[0],c[1])).join("")}</div>`;
+    if(s.steps)h+=s.steps.map(c=>`<div class="step"><h3 data-e>${c[0]}</h3><p data-e>${c[1]}</p></div>`).join("")+ph("Foto ou vídeo da etapa");
+    h+=`<button class="addc">＋ Adicionar card nesta seção</button></section>`;
   });
   h+=`<section id="subsistemas"><h2 data-e>Subsistemas</h2><p class="lead" data-e>Explore o Woody em 3D e selecione um subsistema para conhecer sua função.</p>
     <div class="model-panel">
       <div class="model-head"><div><h3>Modelo 3D do Woody</h3><p>Gire, aproxime e explore o robô.</p></div>
-        <div class="model-actions"><button type="button" class="primary" id="loadRobot">Carregar modelo GLB</button><button type="button" id="resetRobot">Reiniciar câmera</button></div>
+        <div class="model-actions"><button type="button" class="primary" id="loadRobot">Carregar arquivo</button><button type="button" id="resetRobot">Reiniciar câmera</button></div>
       </div>
       <model-viewer id="robotViewer" alt="Modelo 3D do robô Woody" camera-controls touch-action="pan-y" interaction-prompt="auto" shadow-intensity="1" exposure="1" environment-image="neutral" loading="eager"></model-viewer>
       <p class="model-help" id="modelStatus">Selecione o arquivo GLB do Woody para iniciar a visualização. O arquivo permanece no seu computador.</p>
       <div class="sub-tabs" role="group" aria-label="Selecionar subsistema">
-        ${SITE.subs.map((s,i)=><button type="button" class="sub-tab" data-sub="${s.id}" aria-pressed="${i===0}">${s.title}</button>).join("")}
+        ${SITE.subs.map((s,i)=>`<button type="button" class="sub-tab" data-sub="${s.id}" aria-pressed="${i===0}">${s.title}</button>`).join("")}
       </div>
       <div class="sub-info" id="subInfo"><h3>${SITE.subs[0].title}</h3><p>${SITE.subs[0].text}</p></div>
     </div></section>`;
-  SITE.subs.forEach(s=>{h+=<section id="${s.id}"><div class="card"><h3 data-e>${s.title}</h3><p data-e>${s.text}</p>${ph("Imagem do "+s.title)}</div><button class="addc">＋ Adicionar card nesta seção</button></section>});
-  app.innerHTML=h+<footer data-e>© ${SITE.year} ${SITE.team} · Feito com MDF e muita persistência</footer>;
+  SITE.subs.forEach(s=>{h+=`<section id="${s.id}"><div class="card"><h3 data-e>${s.title}</h3><p data-e>${s.text}</p>${ph("Imagem do "+s.title)}</div><button class="addc">＋ Adicionar card nesta seção</button></section>`});
+  app.innerHTML=h+`<footer data-e>© ${SITE.year} ${SITE.team} · Feito com MDF e muita persistência</footer>`;
 }
 try{const s=localStorage.getItem(KEY);if(s){const d=JSON.parse(s);if(d.html.indexOf('id="robotViewer"')<0)throw 0;app.innerHTML=d.html;if(d.accent)setAccent(d.accent);if(d.theme)document.documentElement.dataset.theme=d.theme}else if(!app.children.length)build()}catch(e){if(!app.children.length)build()}
-ensureButtons();ensureMotion();
+ensureButtons();ensureMotion();ensureFiles();
+
+/* ===================================================================
+   RECEBEDOR UNIVERSAL DE ARQUIVOS  (window.TB)
+   Aceita QUALQUER arquivo: glb, png, txt, json, csv, pdf, zip, código...
+   Para criar uma função nova a partir de um tipo de arquivo, use:
+
+     TB.on(f => f.ext === "csv", async (f) => {
+       const texto = await f.file.text();
+       // ... sua lógica aqui ...
+       return true;               // true = "já tratei, pule os padrões"
+     });
+
+   Ou escute o evento:  document.addEventListener("tb:file", e => e.detail)
+   Cada "f" tem: file, name, ext, type, size, url (blob), text(), buffer()
+   =================================================================== */
+const TEXT_EXT=["txt","md","json","csv","tsv","xml","html","htm","css","js","mjs","ts","py","java","c","cpp","h","ino","yaml","yml","ini","cfg","log","svg","gcode","urdf","sdf","stl_ascii","obj","mtl","sql","sh","bat"];
+const TB=window.TB={
+  files:[], handlers:[],
+  on(test,fn){this.handlers.unshift({test,fn});},
+  info(file){
+    const name=file.name||"arquivo",i=name.lastIndexOf(".");
+    const f={file,name,ext:i>-1?name.slice(i+1).toLowerCase():"",type:file.type||"",size:file.size,url:URL.createObjectURL(file),
+      text:()=>file.text(),buffer:()=>file.arrayBuffer()};
+    return f;
+  },
+  async receive(list){
+    for(const file of Array.from(list||[])){
+      const f=this.info(file);
+      this.files.push(f);
+      renderFileList();
+      document.dispatchEvent(new CustomEvent("tb:file",{detail:f}));
+      let done=false;
+      for(const h of this.handlers){
+        try{if(h.test(f)){const r=await h.fn(f);if(r!==false){done=true;break}}}catch(err){console.error("TB handler:",err)}
+      }
+      if(!done)await previewFile(f);
+    }
+  }
+};
+const fmtSize=n=>n<1024?n+" B":n<1048576?(n/1024).toFixed(1)+" KB":(n/1048576).toFixed(1)+" MB";
+function renderFileList(){
+  const box=$("#fileList");if(!box)return;
+  box.innerHTML="";
+  TB.files.forEach((f,i)=>{
+    const d=document.createElement("div");d.className="fitem";
+    const l=document.createElement("div");
+    const n=document.createElement("b");n.textContent=f.name;
+    const m=document.createElement("div");m.className="meta";m.textContent=`${f.ext?"."+f.ext:"sem extensão"} · ${f.type||"tipo desconhecido"} · ${fmtSize(f.size)}`;
+    l.append(n,m);
+    const a=document.createElement("div");a.style.cssText="display:flex;gap:6px;flex-wrap:wrap";
+    const bv=document.createElement("button");bv.textContent="Ver";bv.onclick=()=>previewFile(f);
+    const bd=document.createElement("a");bd.textContent="Baixar";bd.href=f.url;bd.download=f.name;
+    const br=document.createElement("button");br.textContent="Remover";br.onclick=()=>{URL.revokeObjectURL(f.url);TB.files.splice(i,1);renderFileList();const p=$("#filePreview");if(p)p.innerHTML=""};
+    a.append(bv,bd,br);d.append(l,a);box.append(d);
+  });
+}
+async function previewFile(f){
+  const p=$("#filePreview");if(!p)return;
+  p.innerHTML="";
+  const c=document.createElement("div");c.className="card";
+  const t=document.createElement("h3");t.textContent=f.name;c.append(t);
+  const isModel=["glb","gltf"].includes(f.ext);
+  if(isModel){loadModel(f);const q=document.createElement("p");q.textContent="Modelo 3D enviado ao visualizador em Subsistemas.";c.append(q)}
+  else if(f.type.startsWith("image/")||["png","jpg","jpeg","gif","webp","bmp","avif","ico"].includes(f.ext)){const im=document.createElement("img");im.src=f.url;im.alt=f.name;c.append(im)}
+  else if(f.type.startsWith("video/")||["mp4","webm","mov","ogv"].includes(f.ext)){const v=document.createElement("video");v.src=f.url;v.controls=true;c.append(v)}
+  else if(f.type.startsWith("audio/")||["mp3","wav","ogg","m4a"].includes(f.ext)){const a=document.createElement("audio");a.src=f.url;a.controls=true;c.append(a)}
+  else if(f.type==="application/pdf"||f.ext==="pdf"){const o=document.createElement("object");o.data=f.url;o.type="application/pdf";c.append(o)}
+  else if(f.type.startsWith("text/")||f.type.includes("json")||f.type.includes("xml")||TEXT_EXT.includes(f.ext)){
+    const pre=document.createElement("pre");
+    try{const s=await f.text();pre.textContent=s.length>20000?s.slice(0,20000)+"\n\n… (mostrando os primeiros 20.000 caracteres)":s}catch(e){pre.textContent="Não foi possível ler como texto."}
+    c.append(pre);
+  }else{
+    const q=document.createElement("p");q.textContent=`Arquivo recebido (${fmtSize(f.size)}). Não há pré-visualização para este formato, mas ele está disponível em f.file / f.buffer() para sua função personalizada.`;c.append(q);
+    try{const b=new Uint8Array(await f.file.slice(0,64).arrayBuffer());const pre=document.createElement("pre");pre.textContent="Primeiros bytes (hex): "+Array.from(b).map(x=>x.toString(16).padStart(2,"0")).join(" ");c.append(pre)}catch(e){}
+  }
+  p.append(c);
+}
+function loadModel(f){
+  const viewer=$("#robotViewer");if(!viewer)return;
+  if(viewer.dataset.objectUrl&&viewer.dataset.objectUrl!==f.url){/* mantém URLs da lista ativos */}
+  viewer.dataset.objectUrl=f.url;viewer.src=f.url;
+  const st=$("#modelStatus");if(st)st.textContent=`Modelo carregado: ${f.name}. Use o mouse ou toque para girar e a roda/gesto para aproximar.`;
+  if(!customElements.get('model-viewer')&&st)st.textContent='O visualizador 3D n\u00e3o carrega dentro do Claude. Abra esta p\u00e1gina pelo GitHub ou pelo arquivo baixado.';
+}
+function ensureFiles(){
+  const old=document.getElementById('arquivos');if(old)old.remove();
+  const sec=document.createElement('section');sec.id='arquivos';
+  sec.innerHTML=`<h2 data-e>Arquivos</h2><p class="lead" data-e>Envie qualquer arquivo: modelos 3D, imagens, textos, planilhas, PDFs, códigos e mais.</p>
+    <label class="drop" id="drop"><b>Arraste arquivos aqui ou clique para escolher</b><span>Qualquer formato é aceito (.glb, .png, .txt, .json, .csv, .pdf, .zip…)</span><input type="file" id="anyFile" multiple></label>
+    <div class="flist" id="fileList" data-volatile></div>
+    <div class="fprev" id="filePreview" data-volatile></div>`;
+  const ref=document.getElementById('subsistemas');if(ref)app.insertBefore(sec,ref);else app.appendChild(sec);
+  const nv=$('#nav');if(nv&&nv.innerHTML.indexOf('#arquivos')<0)nv.insertAdjacentHTML('beforeend','<a href="#arquivos">Arquivos</a>');
+  const dz=sec.querySelector('#drop'),inp=sec.querySelector('#anyFile');
+  inp.onchange=e=>{TB.receive(e.target.files);e.target.value=""};
+  ['dragenter','dragover'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.add('over')}));
+  ['dragleave','drop'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.remove('over')}));
+  dz.addEventListener('drop',e=>{TB.receive(e.dataTransfer.files)});
+  renderFileList();
+}
 function ensureMotion(){
   const old=document.getElementById('mecanismos');if(old)old.remove();
   const sec=document.createElement('section');sec.id='mecanismos';
-  sec.innerHTML=<h2 data-e>Woody em movimento</h2><p class='lead' data-e>Mexa em cada mecanismo ou veja tudo funcionando junto.</p><div class='mvbox'><svg viewBox='0 0 400 320'><rect x='95' y='60' width='210' height='210' rx='8' fill='#8a5a2b' stroke='#4a2f14' stroke-width='3'/><rect x='78' y='75' width='14' height='40' rx='4' fill='#333'/><rect x='78' y='145' width='14' height='40' rx='4' fill='#333'/><rect x='78' y='215' width='14' height='40' rx='4' fill='#333'/><rect x='308' y='75' width='14' height='40' rx='4' fill='#333'/><rect x='308' y='145' width='14' height='40' rx='4' fill='#333'/><rect x='308' y='215' width='14' height='40' rx='4' fill='#333'/><rect x='70' y='45' width='260' height='240' rx='16' fill='none' stroke='#1f3fff' stroke-width='14'/><g id='mvSp'><circle cx='200' cy='150' r='42' fill='#d9c9a8' stroke='#4a2f14' stroke-width='3'/><circle cx='200' cy='126' r='13' fill='#8e44ad'/><circle cx='221' cy='162' r='13' fill='#27ae60'/><circle cx='179' cy='162' r='13' fill='#8e44ad'/></g><g id='mvIn'><rect x='105' y='62' width='8' height='48' fill='#444'/><rect x='287' y='62' width='8' height='48' fill='#444'/><rect x='105' y='62' width='190' height='10' rx='2' fill='#5a3a1a' stroke='#2a1a0a' stroke-width='2'/></g><circle cx='200' cy='235' r='26' fill='#6b4423' stroke='#1e2a1e' stroke-width='3'/><g id='mvTu'><rect x='194' y='190' width='12' height='45' rx='3' fill='#222'/><circle cx='192' cy='192' r='6' fill='#27ae60'/><circle cx='208' cy='192' r='6' fill='#27ae60'/></g><circle id='mvBall' cx='200' cy='235' r='7' fill='#8e44ad' opacity='0'/></svg><div><div class='mvbtns'><button class='mvb p' id='bAll'>▶️ Animação completa</button><button class='mvb' id='bStep'>⏭️ Próximo passo</button><button class='mvb' id='bRst'>↺ Reiniciar</button></div><p id='mvCap'>Clique em “Próximo passo” para ver um mecanismo por vez.</p><div class='mvbtns'><button class='mvb' id='mvI'>Abrir/fechar intake</button><button class='mvb' id='mvS'>Girar spindexer</button><button class='mvb' id='mvF'>Lançar</button></div><label>Torreta: <input type='range' id='mvT' min='-90' max='90' value='0'></label></div></div>;
+  sec.innerHTML=`<h2 data-e>Woody em movimento</h2><p class='lead' data-e>Mexa em cada mecanismo ou veja tudo funcionando junto.</p><div class='mvbox'><svg viewBox='0 0 400 320'><rect x='95' y='60' width='210' height='210' rx='8' fill='#8a5a2b' stroke='#4a2f14' stroke-width='3'/><rect x='78' y='75' width='14' height='40' rx='4' fill='#333'/><rect x='78' y='145' width='14' height='40' rx='4' fill='#333'/><rect x='78' y='215' width='14' height='40' rx='4' fill='#333'/><rect x='308' y='75' width='14' height='40' rx='4' fill='#333'/><rect x='308' y='145' width='14' height='40' rx='4' fill='#333'/><rect x='308' y='215' width='14' height='40' rx='4' fill='#333'/><rect x='70' y='45' width='260' height='240' rx='16' fill='none' stroke='#1f3fff' stroke-width='14'/><g id='mvSp'><circle cx='200' cy='150' r='42' fill='#d9c9a8' stroke='#4a2f14' stroke-width='3'/><circle cx='200' cy='126' r='13' fill='#8e44ad'/><circle cx='221' cy='162' r='13' fill='#27ae60'/><circle cx='179' cy='162' r='13' fill='#8e44ad'/></g><g id='mvIn'><rect x='105' y='62' width='8' height='48' fill='#444'/><rect x='287' y='62' width='8' height='48' fill='#444'/><rect x='105' y='62' width='190' height='10' rx='2' fill='#5a3a1a' stroke='#2a1a0a' stroke-width='2'/></g><circle cx='200' cy='235' r='26' fill='#6b4423' stroke='#1e2a1e' stroke-width='3'/><g id='mvTu'><rect x='194' y='190' width='12' height='45' rx='3' fill='#222'/><circle cx='192' cy='192' r='6' fill='#27ae60'/><circle cx='208' cy='192' r='6' fill='#27ae60'/></g><circle id='mvBall' cx='200' cy='235' r='7' fill='#8e44ad' opacity='0'/></svg><div><div class='mvbtns'><button class='mvb p' id='bAll'>▶️ Animação completa</button><button class='mvb' id='bStep'>⏭️ Próximo passo</button><button class='mvb' id='bRst'>↺ Reiniciar</button></div><p id='mvCap'>Clique em “Próximo passo” para ver um mecanismo por vez.</p><div class='mvbtns'><button class='mvb' id='mvI'>Abrir/fechar intake</button><button class='mvb' id='mvS'>Girar spindexer</button><button class='mvb' id='mvF'>Lançar</button></div><label>Torreta: <input type='range' id='mvT' min='-90' max='90' value='0'></label></div></div>`;
   const ref=document.getElementById('subsistemas');if(ref)app.insertBefore(sec,ref);else app.appendChild(sec);
   const nv=$('#nav');if(nv&&nv.innerHTML.indexOf('#mecanismos')<0)nv.insertAdjacentHTML('beforeend','<a href="#mecanismos">Mecanismos</a>');
   const g=q=>sec.querySelector(q);let S={t:0,i:0,s:0},busy=false,n=0;
-  const draw=()=>{g('#mvIn').setAttribute('transform',translate(0 ${-45*S.i}));g('#mvSp').setAttribute('transform',rotate(${S.s} 200 150));g('#mvTu').setAttribute('transform',rotate(${S.t} 200 235));g('#mvT').value=S.t};
+  const draw=()=>{g('#mvIn').setAttribute('transform',`translate(0 ${-45*S.i})`);g('#mvSp').setAttribute('transform',`rotate(${S.s} 200 150)`);g('#mvTu').setAttribute('transform',`rotate(${S.t} 200 235)`);g('#mvT').value=S.t};
   const tw=(k,to,ms)=>new Promise(r=>{const f0=S[k],t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/ms),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;S[k]=f0+(to-f0)*e;draw();p<1?requestAnimationFrame(f):r()})(t0)});
   const shoot=()=>new Promise(r=>{const b=g('#mvBall'),ang=S.t*Math.PI/180,t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/700),d=p*170;b.setAttribute('cx',200+d*Math.sin(ang));b.setAttribute('cy',235-d*Math.cos(ang));b.setAttribute('opacity',1-p);p<1?requestAnimationFrame(f):r()})(t0)});
   const run=async fn=>{if(busy)return;busy=true;await fn();busy=false};
@@ -157,12 +273,13 @@ function ensureMotion(){
   draw();
 }
 function ensureButtons(){
-  if(!$("#nav").children.length){const n=[["equipe","Equipe"],["woody","Woody"],["inicio","In\u00edcio"],["meio","Meio"],["fim","Fim"],["sub-drivetrain","Subsistemas"]];$("#nav").innerHTML=<b>TechBinder ${SITE.year}</b>+n.map(x=><a href="#${x[0]}">${x[1]}</a>).join("")}
+  if(!$("#nav").children.length){const n=[["equipe","Equipe"],["woody","Woody"],["inicio","In\u00edcio"],["meio","Meio"],["fim","Fim"],["sub-drivetrain","Subsistemas"]];$("#nav").innerHTML=`<b>TechBinder ${SITE.year}</b>`+n.map(x=>`<a href="#${x[0]}">${x[1]}</a>`).join("")}
   app.querySelectorAll("section").forEach(s=>{if(!s.querySelector(".addc")){const b=document.createElement("button");b.className="addc";b.textContent="\uff0b Adicionar card nesta se\u00e7\u00e3o";s.appendChild(b)}});
   app.querySelectorAll(".card").forEach(c=>{if(c.querySelector(".del")&&!c.querySelector(".ins")){const b=document.createElement("button");b.className="del ins";b.textContent="\uff0b";c.prepend(b)}});
 }
 function setAccent(c){document.documentElement.style.setProperty("--accent",c);$("#cAccent").value=c}
-function save(){try{localStorage.setItem(KEY,JSON.stringify({html:app.innerHTML,accent:$("#cAccent").value,theme:document.documentElement.dataset.theme||""}))}catch(e){}}
+function cleanApp(){const c=app.cloneNode(true);c.querySelectorAll("[data-volatile]").forEach(e=>e.innerHTML="");const rv=c.querySelector("#robotViewer");if(rv){rv.removeAttribute("src");rv.removeAttribute("data-object-url")}return c}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({html:cleanApp().innerHTML,accent:$("#cAccent").value,theme:document.documentElement.dataset.theme||""}))}catch(e){}}
 let editing=false,target=null;
 function toggle(){editing=!editing;document.body.classList.toggle("editing",editing);$("#bEdit").textContent=editing?"💾 Salvar":"✏️ Editar";
   app.querySelectorAll("[data-e],.card h3,.card p").forEach(e=>e.contentEditable=editing);
@@ -172,19 +289,19 @@ $("#bEdit").onclick=toggle;
 $("#cAccent").oninput=e=>{setAccent(e.target.value);save()};
 $("#bTheme").onclick=()=>{const r=document.documentElement,d=r.dataset.theme==="dark"||(!r.dataset.theme&&matchMedia("(prefers-color-scheme:dark)").matches);r.dataset.theme=d?"light":"dark";save()};
 $("#bReset").onclick=()=>{if(confirm("Apagar todas as edições e voltar ao conteúdo original?")){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}};
-$("#bExp").onclick=()=>{if(editing)toggle();const c=document.documentElement.cloneNode(true);const cm=c.querySelector("#exp");if(cm)cm.hidden=true;c.querySelector("body").classList.remove("editing");const rv=c.querySelector("#robotViewer");if(rv){rv.removeAttribute("src");rv.removeAttribute("data-object-url");rv.removeAttribute("ar-status")}const ms=c.querySelector("#modelStatus");if(ms)ms.textContent="Selecione o arquivo GLB do Woody para iniciar a visualiza\u00e7\u00e3o. O arquivo permanece no seu computador.";const t=$("#expT");t.value="<!DOCTYPE html>\n"+c.outerHTML;$("#exp").hidden=false;t.select()};
+$("#bExp").onclick=()=>{if(editing)toggle();const c=document.documentElement.cloneNode(true);const cm=c.querySelector("#exp");if(cm)cm.hidden=true;c.querySelector("body").classList.remove("editing");c.querySelectorAll("[data-volatile]").forEach(e=>e.innerHTML="");const rv=c.querySelector("#robotViewer");if(rv){rv.removeAttribute("src");rv.removeAttribute("data-object-url");rv.removeAttribute("ar-status")}const ms=c.querySelector("#modelStatus");if(ms)ms.textContent="Selecione o arquivo GLB do Woody para iniciar a visualiza\u00e7\u00e3o. O arquivo permanece no seu computador.";const t=$("#expT");t.value="<!DOCTYPE html>\n"+c.outerHTML;$("#exp").hidden=false;t.select()};
 $("#expC").onclick=()=>{$("#expT").select();try{document.execCommand("copy");$("#expC").textContent="Copiado ✓"}catch(e){}};
 $("#expX").onclick=()=>{$("#exp").hidden=true};
 function add(ref,where){ref.insertAdjacentHTML(where,card("Novo título","Novo texto"));const n=where==="afterend"?ref.nextElementSibling:ref.lastElementChild;n.querySelectorAll("[data-e]").forEach(x=>x.contentEditable=true);n.scrollIntoView({block:"center"})}
 // Controles do visualizador 3D e navegação dos subsistemas
 const lr=$("#loadRobot");if(lr)lr.onclick=()=>$("#modelFile").click();
+// Qualquer arquivo escolhido aqui passa pelo receptor universal (glb/gltf vão para o 3D)
 $("#modelFile").onchange=e=>{
-  const f=e.target.files[0]; if(!f)return;
-  const viewer=$("#robotViewer");
-  if(viewer.dataset.objectUrl)URL.revokeObjectURL(viewer.dataset.objectUrl);
-  const url=URL.createObjectURL(f); viewer.dataset.objectUrl=url; viewer.src=url;
-  $("#modelStatus").textContent=Modelo carregado: ${f.name}. Use o mouse ou toque para girar e a roda/gesto para aproximar.;
-  if(!customElements.get('model-viewer'))$("#modelStatus").textContent='O visualizador 3D n\u00e3o carrega dentro do Claude. Abra esta p\u00e1gina pelo GitHub ou pelo arquivo baixado.';
+  const files=Array.from(e.target.files||[]);if(!files.length)return;
+  TB.receive(files);
+  const st=$("#modelStatus");
+  if(st&&!files.some(f=>/\.(glb|gltf)$/i.test(f.name)))st.textContent=`Arquivo recebido: ${files[0].name}. Veja na seção Arquivos.`;
+  e.target.value="";
 };
 const rr=$("#resetRobot");if(rr)rr.onclick=()=>{const v=$("#robotViewer");v.cameraOrbit="auto auto auto";v.fieldOfView="auto";};
 app.addEventListener("click",e=>{
@@ -192,7 +309,7 @@ app.addEventListener("click",e=>{
   if(tab){
     const sub=SITE.subs.find(x=>x.id===tab.dataset.sub); if(!sub)return;
     app.querySelectorAll(".sub-tab").forEach(b=>b.setAttribute("aria-pressed",String(b===tab)));
-    $("#subInfo").innerHTML=<h3>${sub.title}</h3><p>${sub.text}</p>;
+    $("#subInfo").innerHTML=`<h3>${sub.title}</h3><p>${sub.text}</p>`;
   }
 });
 
@@ -203,7 +320,18 @@ app.addEventListener("click",e=>{
   if(t.classList.contains("del")){t.closest(".card").remove();return}
   if(t.classList.contains("addc")){let g=t.closest("section").querySelector(".grid");if(!g){g=document.createElement("div");g.className="grid";t.before(g)}add(g,"beforeend");return}
   const p=e.target.closest(".ph");if(p){target=p;$("#file").click()}});
-$("#file").onchange=e=>{const f=e.target.files[0];if(!f||!target)return;const r=new FileReader();r.onload=()=>{target.style.backgroundImage=url(${r.result});target.style.border="0";target.textContent="";target=null};r.readAsDataURL(f);e.target.value=""};
+// Espaços de imagem agora aceitam qualquer arquivo: imagem vira fundo, o resto mostra o nome
+$("#file").onchange=e=>{
+  const f=e.target.files[0];if(!f||!target){e.target.value="";return}
+  const tg=target;target=null;
+  if((f.type||"").startsWith("image/")){
+    const r=new FileReader();r.onload=()=>{tg.style.backgroundImage=`url(${r.result})`;tg.style.border="0";tg.textContent=""};r.readAsDataURL(f);
+  }else{
+    tg.style.backgroundImage="";tg.textContent="📎 "+f.name+" ("+fmtSize(f.size)+")";
+    TB.receive([f]);
+  }
+  e.target.value="";
+};
 </script>
 </body>
 </html>
