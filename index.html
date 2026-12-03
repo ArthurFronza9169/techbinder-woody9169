@@ -1,6 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
-<head>
+<html lang="pt-BR" class="transparentSkybridgeBackground desktopSkybridge dark" data-theme="dark" style="color-scheme: dark; --safe-area-inset-top: 0px; --safe-area-inset-bottom: 0px; --safe-area-inset-left: 0px; --safe-area-inset-right: 0px;"><head><style>@layer sandbox-defaults{html,body,#root{margin:0;padding:0}}</style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>TechBinder 2026 · AgroTech 9169 · Woody</title>
@@ -26,7 +25,7 @@ h3{margin:0 0 6px;color:var(--accent)}
 .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:18px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
 .card p{margin:0;color:var(--muted)}
-.ph{aspect-ratio:16/9;border-radius:var(--radius);border:2px dashed var(--line);background:var(--surface) center/cover;display:grid;place-items:center;color:var(--muted);font-size:.9rem;margin-top:14px}
+.ph{aspect-ratio:16/9;border-radius:var(--radius);border:2px dashed var(--line);background:var(--surface) center/cover;display:grid;place-items:center;color:var(--muted);font-size:.9rem;margin-top:14px;overflow:hidden;position:relative}.ph model-viewer{width:100%;height:100%;min-height:260px;background:var(--bg)}.ph.model-ph{display:block;padding:0}.ph.model-ph model-viewer{display:block}
 .hero{padding-top:70px}
 .tag{display:inline-block;background:var(--accent);color:#fff;border-radius:99px;padding:2px 12px;font-size:.8rem}
 .step{border-left:4px solid var(--accent);padding:2px 0 2px 16px;margin-top:22px}
@@ -68,10 +67,25 @@ model-viewer{display:block;width:100%;height: min(65vh,560px);min-height:320px;b
 
 </style>
 <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js"></script>
-</head>
+<style>html, body, #root {
+      margin-top: 0; margin-bottom: 0; padding-top: 0; padding-bottom: 0;
+      
+    }
+html,body,#root{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}html,body{font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen,Ubuntu,Cantarell,Helvetica Neue,Arial,sans-serif!important}button,input,textarea,select{font-family:inherit}html{background-color:transparent}html.chatgptOled.dark,html.mobileSkybridge.dark{background-color:#000}@supports (font: -apple-system-body){html.mobileSkybridge{font:-apple-system-body}}html.desktopSkybridge.dark{background-color:#1e1e1e}html.transparentSkybridgeBackground,html.transparentSkybridgeBackground.dark{background-color:transparent}html.androidSkybridge,html.androidSkybridge body,html.androidSkybridge *{-webkit-tap-highlight-color:rgba(255,255,255,0)}html.androidSkybridge *::selection,html.androidSkybridge *::-moz-selection{background:#fff0;color:inherit}</style></head>
 <body>
-<header id="nav"></header>
-<main id="app"></main>
+<header id="nav"><b>TechBinder 2026</b><a href="#equipe">Equipe</a><a href="#woody">Woody</a><a href="#inicio">Início</a><a href="#meio">Meio</a><a href="#fim">Fim</a><a href="#sub-drivetrain">Subsistemas</a><a href="#mecanismos">Mecanismos</a></header>
+<main id="app"><section class="hero" id="topo"><span class="tag" data-e="">TechBinder 2026</span><h1 data-e="">AgroTech 9169<br>apresenta o Woody</h1><p class="lead" data-e="">Um robô de MDF feito para testar, errar e aprender rápido.</p><div class="ph" data-img="">📷 Foto do Woody (clique no modo Editar)</div><button class="addc">＋ Adicionar card nesta seção</button></section><section id="equipe"><h2 data-e="">A equipe</h2><p class="lead" data-e="">Quem somos, de onde viemos e o que nos move.</p><div class="grid"><div class="card"><button class="del" title="Remover">✕</button><button class="del ins" title="Novo card logo depois deste">＋</button><h3 contenteditable="false" data-e="">Quem somos</h3><p data-e="">Conte aqui a história da AgroTech 9169: cidade, escola, ano de fundação.</p></div><div class="card"><button class="del" title="Remover">✕</button><button class="del ins" title="Novo card logo depois deste">＋</button><h3 contenteditable="false" data-e="">Missão</h3><p data-e="">Aprender engenharia na prática e inspirar o agro tecnológico.</p></div><div class="card"><button class="del" title="Remover">✕</button><button class="del ins" title="Novo card logo depois deste">＋</button><h3 contenteditable="false" data-e="">Membros</h3><p data-e="">Capitão, mecânica, eletrônica, programação, mídia e mentores.</p></div><div class="card"><button class="del" title="Remover">✕</button><button class="del ins" title="Novo card logo depois deste">＋</button><h3 contenteditable="false" data-e="">Patrocinadores</h3><p data-e="">Liste apoiadores e parceiros da equipe.</p></div></div><button class="addc">＋ Adicionar card nesta seção</button></section><section id="woody"><h2 data-e="">Conheça o Woody</h2><p class="lead" data-e="">Protótipo em MDF, pensado para validar ideias antes da versão final.</p><div class="grid"><div class="card"><button class="del" title="Remover">✕</button><button class="del ins" title="Novo card logo depois deste">＋</button><h3 contenteditable="false" data-e="">Por que MDF?</h3><p data-e="">Barato, fácil de cortar a laser e de refazer em poucas horas.</p></div><div class="card"><button class="del" title="Remover">✕</button><button class="del ins" title="Novo card logo depois deste">＋</button><h3 contenteditable="false" data-e="">Função</h3><p data-e="">Testar mecanismos, dimensões e estratégia de jogo.</p></div><div class="card"><button class="del" title="Remover">✕</button><button class="del ins" title="Novo card logo depois deste">＋</button><h3 contenteditable="false" data-e="">Ficha técnica</h3><p data-e="">Peso, dimensões, motores, controlador, bateria.</p></div></div><button class="addc">＋ Adicionar card nesta seção</button></section><section id="inicio"><h2 data-e="">Início · Ideia e projeto</h2><p class="lead" data-e="">Como o Woody nasceu.</p><div class="step"><h3 data-e="">Brainstorm</h3><p data-e="">Ideias iniciais, análise do desafio e lista de requisitos.</p></div><div class="step"><h3 data-e="">Esboços e CAD</h3><p data-e="">Primeiros desenhos, modelagem 3D e escolha de materiais.</p></div><div class="ph" data-img="">📷 Foto ou vídeo da etapa</div><button class="addc">＋ Adicionar card nesta seção</button></section><section id="meio"><h2 data-e="">Meio · Construção</h2><p class="lead" data-e="">Da prancha de MDF ao robô de pé.</p><div class="step"><h3 data-e="">Corte e montagem</h3><p data-e="">Corte a laser, encaixes, colagem e primeiros ajustes.</p></div><div class="step"><h3 data-e="">Eletrônica e código</h3><p data-e="">Ligação dos motores, sensores e primeiros testes de programação.</p></div><div class="ph" data-img="">📷 Foto ou vídeo da etapa</div><button class="addc">＋ Adicionar card nesta seção</button></section><section id="fim"><h2 data-e="">Fim · Testes e aprendizados</h2><p class="lead" data-e="">O que deu certo, o que quebrou e o que muda no robô final.</p><div class="step"><h3 data-e="">Resultados dos testes</h3><p data-e="">Dados, vídeos e falhas encontradas.</p></div><div class="step"><h3 data-e="">Lições aprendidas</h3><p data-e="">O que levamos do Woody para a próxima versão.</p></div><div class="ph" data-img="">📷 Foto ou vídeo da etapa</div><button class="addc">＋ Adicionar card nesta seção</button></section><section id="mecanismos"><h2 data-e="">Woody em movimento</h2><p class="lead" data-e="">Mexa em cada mecanismo ou veja tudo funcionando junto.</p><div class="mvbox"><svg viewBox="0 0 400 320"><rect x="95" y="60" width="210" height="210" rx="8" fill="#8a5a2b" stroke="#4a2f14" stroke-width="3"></rect><rect x="78" y="75" width="14" height="40" rx="4" fill="#333"></rect><rect x="78" y="145" width="14" height="40" rx="4" fill="#333"></rect><rect x="78" y="215" width="14" height="40" rx="4" fill="#333"></rect><rect x="308" y="75" width="14" height="40" rx="4" fill="#333"></rect><rect x="308" y="145" width="14" height="40" rx="4" fill="#333"></rect><rect x="308" y="215" width="14" height="40" rx="4" fill="#333"></rect><rect x="70" y="45" width="260" height="240" rx="16" fill="none" stroke="#1f3fff" stroke-width="14"></rect><g id="mvSp" transform="rotate(0 200 150)"><circle cx="200" cy="150" r="42" fill="#d9c9a8" stroke="#4a2f14" stroke-width="3"></circle><circle cx="200" cy="126" r="13" fill="#8e44ad"></circle><circle cx="221" cy="162" r="13" fill="#27ae60"></circle><circle cx="179" cy="162" r="13" fill="#8e44ad"></circle></g><g id="mvIn" transform="translate(0 0)"><rect x="105" y="62" width="8" height="48" fill="#444"></rect><rect x="287" y="62" width="8" height="48" fill="#444"></rect><rect x="105" y="62" width="190" height="10" rx="2" fill="#5a3a1a" stroke="#2a1a0a" stroke-width="2"></rect></g><circle cx="200" cy="235" r="26" fill="#6b4423" stroke="#1e2a1e" stroke-width="3"></circle><g id="mvTu" transform="rotate(0 200 235)"><rect x="194" y="190" width="12" height="45" rx="3" fill="#222"></rect><circle cx="192" cy="192" r="6" fill="#27ae60"></circle><circle cx="208" cy="192" r="6" fill="#27ae60"></circle></g><circle id="mvBall" cx="200" cy="235" r="7" fill="#8e44ad" opacity="0"></circle></svg><div><div class="mvbtns"><button class="mvb p" id="bAll">▶ Animação completa</button><button class="mvb" id="bStep">⏭ Próximo passo</button><button class="mvb" id="bRst">↺ Reiniciar</button></div><p id="mvCap">Clique em “Próximo passo” para ver um mecanismo por vez.</p><div class="mvbtns"><button class="mvb" id="mvI">Abrir/fechar intake</button><button class="mvb" id="mvS">Girar spindexer</button><button class="mvb" id="mvF">Lançar</button></div><label>Torreta: <input type="range" id="mvT" min="-90" max="90" value="0"></label></div></div></section><section id="subsistemas"><h2 data-e="">Subsistemas</h2><p class="lead" data-e="">Explore o Woody em 3D e selecione um subsistema para conhecer sua função.</p>
+    <div class="model-panel">
+      <div class="model-head"><div><h3>Modelo 3D do Woody</h3><p>Gire, aproxime e explore o robô.</p></div>
+        <div class="model-actions"><button type="button" class="primary" id="loadRobot">Carregar modelo GLB</button><button type="button" id="resetRobot">Reiniciar câmera</button></div>
+      </div>
+      <model-viewer id="robotViewer" alt="Modelo 3D do robô Woody" camera-controls="" touch-action="pan-y" interaction-prompt="auto" shadow-intensity="1" exposure="1" environment-image="neutral" loading="eager"></model-viewer>
+      <p class="model-help" id="modelStatus">Selecione o arquivo GLB do Woody para iniciar a visualização. O arquivo permanece no seu computador.</p>
+      <div class="sub-tabs" role="group" aria-label="Selecionar subsistema">
+        <button type="button" class="sub-tab" data-sub="sub-drivetrain" aria-pressed="true">Drivetrain</button><button type="button" class="sub-tab" data-sub="sub-mecanismo" aria-pressed="false">Mecanismo principal</button><button type="button" class="sub-tab" data-sub="sub-eletronica" aria-pressed="false">Eletrônica</button><button type="button" class="sub-tab" data-sub="sub-software" aria-pressed="false">Software</button>
+      </div>
+      <div class="sub-info" id="subInfo"><h3>Drivetrain</h3><p>Tipo de tração, motores, rodas, relação de transmissão e por que escolhemos assim.</p></div>
+    </div><button class="addc">＋ Adicionar card nesta seção</button></section><section id="sub-drivetrain"><div class="card"><h3 data-e="">Drivetrain</h3><p data-e="">Tipo de tração, motores, rodas, relação de transmissão e por que escolhemos assim.</p><div class="ph" data-img="">📷 Imagem do Drivetrain</div></div><button class="addc">＋ Adicionar card nesta seção</button></section><section id="sub-mecanismo"><div class="card"><h3 data-e="">Mecanismo principal</h3><p data-e="">Intake, braço, garra ou o que o Woody usa para cumprir as tarefas.</p><div class="ph" data-img="">📷 Imagem do Mecanismo principal</div></div><button class="addc">＋ Adicionar card nesta seção</button></section><section id="sub-eletronica"><div class="card"><h3 data-e="">Eletrônica</h3><p data-e="">Controlador, sensores, bateria e organização dos cabos.</p><div class="ph" data-img="">📷 Imagem do Eletrônica</div></div><button class="addc">＋ Adicionar card nesta seção</button></section><section id="sub-software"><div class="card"><h3 data-e="">Software</h3><p data-e="">Linguagem, autônomo, controle manual e lógica geral.</p><div class="ph" data-img="">📷 Imagem do Software</div></div><button class="addc">＋ Adicionar card nesta seção</button></section><footer data-e="">© 2026 AgroTech 9169 · Feito com MDF e muita persistência</footer></main>
 <div class="toolbar">
   <button id="bEdit">✏️ Editar</button>
   <label>🎨 Cor <input type="color" id="cAccent" value="#3f9b3f"></label>
@@ -79,9 +93,9 @@ model-viewer{display:block;width:100%;height: min(65vh,560px);min-height:320px;b
   <button id="bExp">📤 Exportar</button>
   <button id="bReset">↺ Redefinir</button>
 </div>
-<input type="file" id="file" accept="image/*" hidden>
-<input type="file" id="modelFile" accept=".glb,.gltf,model/gltf-binary,model/gltf+json" hidden>
-<div class="modal" id="exp" hidden><div><h3>Exportar o site com suas edições</h3><p>Copie todo o código abaixo, cole num arquivo chamado <b>index.html</b> e suba no Netlify Drop ou no GitHub Pages.</p><textarea id="expT" readonly></textarea><button id="expC">Copiar tudo</button><button id="expX">Fechar</button></div></div>
+<input type="file" id="file" accept="image/*,.glb,.gltf,model/gltf-binary,model/gltf+json" hidden="">
+<input type="file" id="modelFile" accept=".glb,.gltf,model/gltf-binary,model/gltf+json" hidden="">
+<div class="modal" id="exp" hidden=""><div><h3>Exportar o site com suas edições</h3><p>Copie todo o código abaixo, cole num arquivo chamado <b>index.html</b> e suba no Netlify Drop ou no GitHub Pages.</p><textarea id="expT" readonly=""></textarea><button id="expC">Copiar tudo</button><button id="expX">Fechar</button></div></div>
 <script>
 /* ===== CONTEÚDO: edite aqui ou clique em “Editar” na página ===== */
 const SITE = {
@@ -162,7 +176,16 @@ function ensureButtons(){
   app.querySelectorAll(".card").forEach(c=>{if(c.querySelector(".del")&&!c.querySelector(".ins")){const b=document.createElement("button");b.className="del ins";b.textContent="\uff0b";c.prepend(b)}});
 }
 function setAccent(c){document.documentElement.style.setProperty("--accent",c);$("#cAccent").value=c}
-function save(){try{localStorage.setItem(KEY,JSON.stringify({html:app.innerHTML,accent:$("#cAccent").value,theme:document.documentElement.dataset.theme||""}))}catch(e){}}
+function htmlForStorage(){
+  const copy=app.cloneNode(true);
+  copy.querySelectorAll("model-viewer[data-model-name]").forEach(v=>{
+    const name=v.dataset.modelName;
+    if(name)v.setAttribute("src",name);
+    v.removeAttribute("data-object-url");
+  });
+  return copy.innerHTML;
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({html:htmlForStorage(),accent:$("#cAccent").value,theme:document.documentElement.dataset.theme||""}))}catch(e){alert("Não foi possível salvar: o navegador pode ter atingido o limite de armazenamento.")}}
 let editing=false,target=null;
 function toggle(){editing=!editing;document.body.classList.toggle("editing",editing);$("#bEdit").textContent=editing?"💾 Salvar":"✏️ Editar";
   app.querySelectorAll("[data-e],.card h3,.card p").forEach(e=>e.contentEditable=editing);
@@ -172,7 +195,8 @@ $("#bEdit").onclick=toggle;
 $("#cAccent").oninput=e=>{setAccent(e.target.value);save()};
 $("#bTheme").onclick=()=>{const r=document.documentElement,d=r.dataset.theme==="dark"||(!r.dataset.theme&&matchMedia("(prefers-color-scheme:dark)").matches);r.dataset.theme=d?"light":"dark";save()};
 $("#bReset").onclick=()=>{if(confirm("Apagar todas as edições e voltar ao conteúdo original?")){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}};
-$("#bExp").onclick=()=>{if(editing)toggle();const c=document.documentElement.cloneNode(true);const cm=c.querySelector("#exp");if(cm)cm.hidden=true;c.querySelector("body").classList.remove("editing");const rv=c.querySelector("#robotViewer");if(rv){rv.removeAttribute("src");rv.removeAttribute("data-object-url");rv.removeAttribute("ar-status")}const ms=c.querySelector("#modelStatus");if(ms)ms.textContent="Selecione o arquivo GLB do Woody para iniciar a visualiza\u00e7\u00e3o. O arquivo permanece no seu computador.";const t=$("#expT");t.value="<!DOCTYPE html>\n"+c.outerHTML;$("#exp").hidden=false;t.select()};
+$("#bExp").onclick=()=>{if(editing)toggle();const c=document.documentElement.cloneNode(true);const cm=c.querySelector("#exp");if(cm)cm.hidden=true;c.querySelector("body").classList.remove("editing");const rv=c.querySelector("#robotViewer");if(rv){rv.removeAttribute("src");rv.removeAttribute("data-object-url");rv.removeAttribute("ar-status")}
+  c.querySelectorAll("model-viewer[data-model-name]").forEach(v=>{v.setAttribute("src",v.dataset.modelName);v.removeAttribute("data-object-url")});const ms=c.querySelector("#modelStatus");if(ms)ms.textContent="Selecione o arquivo GLB do Woody para iniciar a visualiza\u00e7\u00e3o. O arquivo permanece no seu computador.";const t=$("#expT");t.value="<!DOCTYPE html>\n"+c.outerHTML;$("#exp").hidden=false;t.select()};
 $("#expC").onclick=()=>{$("#expT").select();try{document.execCommand("copy");$("#expC").textContent="Copiado ✓"}catch(e){}};
 $("#expX").onclick=()=>{$("#exp").hidden=true};
 function add(ref,where){ref.insertAdjacentHTML(where,card("Novo título","Novo texto"));const n=where==="afterend"?ref.nextElementSibling:ref.lastElementChild;n.querySelectorAll("[data-e]").forEach(x=>x.contentEditable=true);n.scrollIntoView({block:"center"})}
@@ -182,7 +206,7 @@ $("#modelFile").onchange=e=>{
   const f=e.target.files[0]; if(!f)return;
   const viewer=$("#robotViewer");
   if(viewer.dataset.objectUrl)URL.revokeObjectURL(viewer.dataset.objectUrl);
-  const url=URL.createObjectURL(f); viewer.dataset.objectUrl=url; viewer.src=url;
+  const url=URL.createObjectURL(f); viewer.dataset.objectUrl=url; viewer.dataset.modelName=f.name; viewer.src=url;
   $("#modelStatus").textContent=`Modelo carregado: ${f.name}. Use o mouse ou toque para girar e a roda/gesto para aproximar.`;
   if(!customElements.get('model-viewer'))$("#modelStatus").textContent='O visualizador 3D n\u00e3o carrega dentro do Claude. Abra esta p\u00e1gina pelo GitHub ou pelo arquivo baixado.';
 };
@@ -203,7 +227,633 @@ app.addEventListener("click",e=>{
   if(t.classList.contains("del")){t.closest(".card").remove();return}
   if(t.classList.contains("addc")){let g=t.closest("section").querySelector(".grid");if(!g){g=document.createElement("div");g.className="grid";t.before(g)}add(g,"beforeend");return}
   const p=e.target.closest(".ph");if(p){target=p;$("#file").click()}});
-$("#file").onchange=e=>{const f=e.target.files[0];if(!f||!target)return;const r=new FileReader();r.onload=()=>{target.style.backgroundImage=`url(${r.result})`;target.style.border="0";target.textContent="";target=null};r.readAsDataURL(f);e.target.value=""};
+$("#file").onchange=e=>{
+  const f=e.target.files[0];
+  if(!f||!target){e.target.value="";return}
+  const is3D=/\\.(glb|gltf)$/i.test(f.name)||f.type==="model/gltf-binary"||f.type==="model/gltf+json";
+  if(is3D){
+    const url=URL.createObjectURL(f);
+    target.classList.add("model-ph");
+    target.style.backgroundImage="none";
+    target.style.border="0";
+    target.innerHTML="";
+    const viewer=document.createElement("model-viewer");
+    viewer.setAttribute("alt","Modelo 3D: "+f.name);
+    viewer.setAttribute("camera-controls","");
+    viewer.setAttribute("touch-action","pan-y");
+    viewer.setAttribute("shadow-intensity","1");
+    viewer.setAttribute("exposure","1");
+    viewer.setAttribute("environment-image","neutral");
+    viewer.dataset.objectUrl=url;
+    viewer.dataset.modelName=f.name;
+    viewer.src=url;
+    target.appendChild(viewer);
+    target.title="Modelo 3D: "+f.name+" — clique para trocar no modo Editar";
+    target=null;
+    save();
+  }else if(f.type.startsWith("image/")){
+    const r=new FileReader();
+    r.onload=()=>{
+      target.classList.remove("model-ph");
+      target.style.backgroundImage=`url(${r.result})`;
+      target.style.border="0";
+      target.innerHTML="";
+      target.title="Imagem carregada — clique para trocar no modo Editar";
+      target=null;
+      save();
+    };
+    r.readAsDataURL(f);
+  }else{
+    alert("Formato não reconhecido. Escolha uma imagem, um arquivo .GLB ou .GLTF.");
+  }
+  e.target.value="";
+};
 </script>
-</body>
-</html>
+
+<script>globalThis.__codexVisualizationInitialGlobals={"statePersistence":"none","stateModelContext":"none","visualizationStyleVariables":{"--accent":"rgb(19, 52, 99)","--accent-foreground":"rgb(44, 103, 197)","--background":"rgb(0, 0, 0)","--border":"rgba(255, 255, 255, 0.15)","--border-strong":"rgba(255, 255, 255, 0.2)","--card":"color-mix(in oklab, rgb(237, 237, 237) 5%, transparent)","--card-foreground":"rgb(237, 237, 237)","--corner-shape":"round","--control-spacing":"12px","--cursor-interaction":"pointer","--destructive":"rgb(226, 85, 7)","--font-mono":"ui-monospace, SFMono-Regular, \"SF Mono\", menlo, consolas, \"Liberation Mono\", monospace","--font-sans":"-apple-system-body, ui-sans-serif, -apple-system, system-ui, \"Segoe UI\", Helvetica, \"Apple Color Emoji\", Arial, sans-serif, \"Segoe UI Emoji\", \"Segoe UI Symbol\"","--font-size-base":"16px","--font-weight-normal":"400","--foreground":"rgb(237, 237, 237)","--input":"rgba(255, 255, 255, 0.2)","--muted":"color-mix(in srgb, rgb(237, 237, 237) 10%, transparent)","--muted-foreground":"rgb(175, 175, 175)","--popover":"rgb(48, 48, 48)","--popover-foreground":"rgb(237, 237, 237)","--primary":"rgb(44, 103, 197)","--primary-foreground":"rgb(13, 13, 13)","--radius":"8px","--radius-2xl":"16px","--radius-lg":"8px","--radius-md":"6px","--radius-sm":"4px","--ring":"rgb(2, 133, 255)","--secondary":"rgb(48, 48, 48)","--secondary-foreground":"rgb(237, 237, 237)","--blue":"rgb(2, 133, 255)","--orange":"rgb(251, 106, 34)","--green":"rgb(4, 184, 76)","--red":"rgb(250, 66, 62)","--purple":"rgb(146, 79, 247)","--yellow":"rgb(255, 195, 0)","--visualize-paint-gutter":"0px","--viz-series-1":"rgb(44, 103, 197)","--viz-series-2":"#f79951","--viz-series-3":"#71d689","--viz-series-4":"#f28ec0","--viz-series-5":"#aa90f1","--viz-series-6":"#54ccc2"},"visualizationTheme":"dark"};</script>
+<style id="codex-visualization-host-theme">
+:root {}
+</style>
+<script>
+(() => {
+  // Host colors are defaults; later authored styles can give the same names
+  // their own meaning (for example, --muted as a chart's label color).
+  const hostStyles = document.getElementById("codex-visualization-host-theme");
+  const hostStyle = hostStyles.sheet.cssRules[0].style;
+  // Typography, geometry and interaction cursors still follow the host.
+  const styleForProperty = (property) =>
+    /^--(?:font-|radius|corner-shape$|control-spacing$|cursor-interaction$|icon-size$|page-content-inline-inset$|page-header-clearance$|text-page-body$|visualize-paint-gutter$)/.test(property)
+      ? document.documentElement.style
+      : hostStyle;
+  const initialGlobals =
+    globalThis.__codexVisualizationInitialGlobals ?? globalThis.openai;
+  delete globalThis.__codexVisualizationInitialGlobals;
+  if (initialGlobals?.statePersistence != null) {
+    globalThis.openai ??= {};
+    globalThis.openai.statePersistence = initialGlobals.statePersistence;
+    globalThis.openai.stateModelContext = initialGlobals.stateModelContext ?? "none";
+  }
+  if (!false) {
+    return;
+  }
+  let appliedProperties = [];
+  const applyHostStyleVariables = (styleVariables) => {
+    if (styleVariables == null || typeof styleVariables !== "object") {
+      return;
+    }
+    document.documentElement.toggleAttribute(
+      "data-visualize-page-inline-inset", typeof styleVariables["--page-content-inline-inset"] === "string",
+    );
+    document.documentElement.toggleAttribute(
+      "data-visualize-page-header", typeof styleVariables["--page-header-clearance"] === "string",
+    );
+    document.documentElement.toggleAttribute(
+      "data-visualize-live", typeof styleVariables["--font-line-height-base"] === "string",
+    );
+    for (const property of appliedProperties) {
+      styleForProperty(property).removeProperty(property);
+    }
+    appliedProperties = [];
+    for (const [property, value] of Object.entries(styleVariables)) {
+      if (property.startsWith("--") && typeof value === "string") {
+        styleForProperty(property).setProperty(property, value);
+        appliedProperties.push(property);
+      }
+    }
+  };
+
+  const syncHostStyles = (globals) => {
+    applyHostStyleVariables(globals?.visualizationStyleVariables);
+    if (globals?.visualizationTheme != null) {
+      hostStyles.dataset.visualizationTheme = globals.visualizationTheme;
+    }
+    const sandboxDocument = globalThis.frameElement?.ownerDocument;
+    if (sandboxDocument != null && globals?.visualizationTheme != null) {
+      let colorSchemeMeta = sandboxDocument.querySelector(
+        'meta[name="color-scheme"]',
+      );
+      if (colorSchemeMeta == null) {
+        colorSchemeMeta = sandboxDocument.createElement("meta");
+        colorSchemeMeta.name = "color-scheme";
+        sandboxDocument.head.appendChild(colorSchemeMeta);
+      }
+      colorSchemeMeta.content = globals.visualizationTheme;
+      sandboxDocument.documentElement.style.colorScheme =
+        globals.visualizationTheme;
+      // Paint the host surface behind transparent saved visualization documents.
+      sandboxDocument.documentElement.style.backgroundColor =
+        hostStyle.getPropertyValue("--background");
+    }
+  };
+
+  syncHostStyles(initialGlobals);
+  globalThis.addEventListener("openai:set_globals", (event) => {
+    syncHostStyles(event.detail?.globals);
+  });
+})();
+</script>
+
+
+
+
+<script>
+(() => {
+  const reportEnvironmentError = (value) => {
+    const error = value instanceof Error ? value : new Error(String(value));
+    void globalThis.openai
+      .callTool(
+        "__codex_inline_visualization_error__",
+        {
+          message: error.message,
+          name: error.name,
+          stack: error.stack,
+        },
+      )
+      .catch(() => {});
+  };
+  const scriptSourceForRepair = (source) => {
+    if (!source) { return ""; }
+    try {
+      const base = new globalThis.URL("https://visualization.invalid/");
+      const url = new globalThis.URL(source, base);
+      if (url.protocol !== "http:" && url.protocol !== "https:") {
+        return url.protocol;
+      }
+      url.username = "";
+      url.password = "";
+      url.search = "";
+      url.hash = "";
+      if (url.origin === base.origin && !source.startsWith("//")) {
+        return url.pathname;
+      }
+      return url.href;
+    } catch {
+      return "";
+    }
+  };
+
+  globalThis.addEventListener("error", (event) => {
+    if (event.target?.localName === "script") {
+      // A script's own onerror may render a fallback or load an alternative.
+      // Let that handler run; failures it throws still reach the global error path.
+      const handlesError = typeof event.target.onerror === "function";
+      globalThis.queueMicrotask(() => {
+        if (!handlesError && !event.defaultPrevented) {
+          const source = scriptSourceForRepair(
+            event.target.getAttribute("src")?.trim().slice(0, 2048),
+          );
+          const error = new Error(source
+            ? "Visualization script could not be loaded: " + source
+            : "Visualization script could not be loaded");
+          error.name = "VisualizationScriptLoadError";
+          reportEnvironmentError(error);
+        }
+      });
+    } else if (event.target === globalThis) {
+      // The browser defers resize notifications to another frame; no script threw.
+      if (event.error == null && (
+        event.message === "ResizeObserver loop completed with undelivered notifications." ||
+        event.message === "ResizeObserver loop limit exceeded"
+      )) {
+        return;
+      }
+      reportEnvironmentError(event.error ?? event.message);
+    }
+  }, true);
+  globalThis.addEventListener("unhandledrejection", (event) => {
+    reportEnvironmentError(event.reason);
+  });
+})();
+</script>
+<script id="codex-visualization-variants">
+(() => {
+  let previousSnapshot = "[]";
+  let roots = [];
+  const report = () => {
+    roots = Array.from(
+      document.querySelectorAll(".viz-carousel[data-active-variant]"),
+    ).slice(0, 32);
+    const selectedVariants = roots.flatMap((root, carousel) => {
+      const variant = root.dataset.activeVariant;
+      const label = root.getAttribute("aria-label")?.slice(0, 256);
+      return variant ? [{
+        carousel,
+        ...(label == null ? {} : { label }),
+        variant: variant.slice(0, 256),
+      }] : [];
+    });
+    const snapshot = JSON.stringify(selectedVariants);
+    if (snapshot !== previousSnapshot) {
+      previousSnapshot = snapshot;
+      void globalThis.openai.callTool("__codex_visualization_annotations__", {
+        type: "variants",
+        selectedVariants,
+      }).catch(() => {});
+    }
+  };
+  const observer = new MutationObserver((records) => {
+    if (records.some((record) => record.type === "attributes") || roots.some((root) => !root.isConnected)) {
+      report();
+    }
+  });
+  observer.observe(document, {
+    childList: true,
+    subtree: true,
+    attributes: true,
+    attributeFilter: ["data-active-variant"],
+  });
+  report();
+  globalThis.addEventListener("pagehide", () => observer.disconnect(), { once: true });
+})();
+</script>
+<script>
+(() => {
+  const selectorInRoot = (target, root) => {
+    const parts = [];
+    for (let element = target; element != null && parts.length < 64; element = element.parentElement) {
+      const id = element.id && globalThis.CSS?.escape?.(element.id);
+      if (id && id.length <= 256) {
+        const selector = ["#" + id, ...parts].join(" > ");
+        const matches = root.querySelectorAll(selector);
+        if (matches.length === 1 && matches[0] === target) {
+          return selector;
+        }
+      }
+      let index = 1;
+      for (let sibling = element.previousElementSibling; sibling != null; sibling = sibling.previousElementSibling) {
+        if (sibling.localName === element.localName) { index += 1; }
+      }
+      const tag = globalThis.CSS?.escape?.(element.localName) ?? element.localName;
+      parts.unshift(tag + ":nth-of-type(" + index + ")");
+      if (parts.join(" > ").length > 1024) { return null; }
+      if (element.parentElement == null) {
+        const selector = parts.join(" > ");
+        const matches = root.querySelectorAll(selector);
+        return matches.length === 1 && matches[0] === target ? selector : null;
+      }
+    }
+    return null;
+  };
+  const describeTarget = (element) => {
+    if (element == null || !element.isConnected) { return undefined; }
+    const tagName = element.localName.toLowerCase();
+    if (!/^[a-z][a-z0-9-]{0,63}$/.test(tagName)) { return undefined; }
+    const parts = [];
+    let current = element;
+    for (let depth = 0; depth < 16; depth += 1) {
+      const root = current.getRootNode();
+      const selector = selectorInRoot(current, root);
+      if (selector == null) { return undefined; }
+      parts.unshift(selector);
+      if (root === document) {
+        const selector = parts.length === 1 ? parts[0] : "shadow:" + parts.join(">>>");
+        if (selector.length > 1024) { return undefined; }
+        const label = (element.getAttribute("aria-label") || element.getAttribute("title") || "")
+          .replace(/[\u0000-\u001f\u007f-\u009f\u061c\u200e\u200f\u2028-\u202e\u2066-\u2069]/gu, " ")
+          .replace(/\s+/g, " ").trim().slice(0, 160);
+        return { selector, tagName, ...(label ? { label } : {}) };
+      }
+      if (!(root instanceof ShadowRoot) || root.mode !== "open") { return undefined; }
+      current = root.host;
+    }
+    return undefined;
+  };
+  let previousSnapshot = JSON.stringify({ isHovering: false });
+  const reportHover = (event, isHovering, isTouch = false, target) => {
+    const report = isTouch
+      ? { isHovering: false, pointerType: "touch" }
+      : { isHovering, ...(isHovering && target != null ? { target } : {}) };
+    const snapshot = JSON.stringify(report);
+    if (snapshot === previousSnapshot) {
+      return;
+    }
+    previousSnapshot = snapshot;
+    void globalThis.openai
+      .callTool(
+        "__codex_inline_visualization_hover__",
+        { ...report, eventTime: globalThis.performance.timeOrigin + event.timeStamp },
+      )
+      .catch(() => {});
+  };
+
+  let hoveredElement;
+  let isTouchHover = false;
+  let latestHover = null;
+  let latestResetTime = 0;
+  const handlePointerHover = (event) => {
+    const isTouch = event.pointerType === "touch";
+    const element = isTouch ? undefined : event.composedPath().find((element) => element instanceof Element);
+    latestHover = { event, element, isTouch };
+    if (event.type === "pointermove" && element === hoveredElement && isTouch === isTouchHover) {
+      return;
+    }
+    hoveredElement = element;
+    isTouchHover = isTouch;
+    reportHover(event, !isTouch, isTouch, isTouch ? undefined : describeTarget(element));
+  };
+  const clearHover = (event) => {
+    hoveredElement = undefined;
+    isTouchHover = false;
+    latestHover = null;
+    reportHover(event, false);
+  };
+  globalThis.addEventListener("openai:set_globals", (event) => {
+    const resetTime = event.detail?.globals?.visualizationHoverReset;
+    if (typeof resetTime !== "number" || !Number.isFinite(resetTime) || resetTime <= latestResetTime) {
+      return;
+    }
+    latestResetTime = resetTime;
+    const latest = latestHover;
+    hoveredElement = undefined;
+    isTouchHover = false;
+    latestHover = null;
+    previousSnapshot = JSON.stringify({ isHovering: false });
+    // A host-observed exit can arrive after the pointer has already reentered.
+    if (latest != null && globalThis.performance.timeOrigin + latest.event.timeStamp > resetTime) {
+      latestHover = latest;
+      hoveredElement = latest.element;
+      isTouchHover = latest.isTouch;
+      reportHover(latest.event, !latest.isTouch, latest.isTouch,
+        latest.isTouch ? undefined : describeTarget(latest.element));
+    }
+  });
+  globalThis.addEventListener("pointerover", handlePointerHover, { capture: true });
+  // Moves between descendants in one shadow root do not emit pointerover outside
+  // that root. The identity guard avoids selector work while a target is unchanged.
+  globalThis.addEventListener("pointermove", handlePointerHover, { capture: true });
+  globalThis.addEventListener(
+    "pointerout",
+    (event) => {
+      if (event.pointerType !== "touch" && event.relatedTarget == null) {
+        clearHover(event);
+      }
+    },
+    { capture: true },
+  );
+  globalThis.addEventListener("pagehide", clearHover);
+})();
+</script>
+<script>
+(() => {
+  const report = (method) => {
+    void globalThis.openai.callTool("__codex_inline_visualization_input__", { method }).catch(() => {});
+  };
+  globalThis.addEventListener("pointerdown", () => report("pointer"), { capture: true });
+  globalThis.addEventListener("keydown", (event) => {
+    if (!event.isComposing && event.key !== "Shift" && !event.altKey && !event.ctrlKey && !event.metaKey) {
+      report(["Tab","ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(event.key) ? "keyboard-navigation" : "keyboard");
+    }
+  }, { capture: true });
+})();
+</script>
+<script>
+(() => {
+  const bubbledClicks = new WeakSet();
+  const interactiveSelector = [
+    "button", "input", "select", "textarea", "label", "summary", "a[href]",
+    "audio[controls]", "video[controls]", "[onclick]", "[data-visualization-interactive]",
+    '[contenteditable]:not([contenteditable="false"])',
+    ...[
+      "button", "checkbox", "combobox", "gridcell", "link", "listbox",
+      "menuitem", "menuitemcheckbox", "menuitemradio", "option", "radio",
+      "scrollbar", "searchbox", "slider", "spinbutton", "switch", "tab",
+      "textbox", "treeitem",
+    ].map((role) => '[role~="' + role + '"]'),
+  ].join(",");
+
+  globalThis.addEventListener("click", (event) => bubbledClicks.add(event));
+  globalThis.addEventListener("click", (event) => {
+    // Capture the path before a control can remove itself. Custom delegated
+    // controls can opt in with data-visualization-interactive.
+    const elements = event.composedPath().filter((target) => target instanceof Element);
+    const control = elements.find((element) => element.matches(interactiveSelector));
+    const widgetControl = event.isTrusted && control != null &&
+      !control.matches('img, [role~="img"]') &&
+      !elements.some((element) => element.matches('a[href], [role~="link"]'));
+    const isInteractiveTarget = control != null || elements.some((element) =>
+      element.hasAttribute("tabindex") && element.tabIndex >= 0) ||
+      (elements[0] != null && getComputedStyle(elements[0]).cursor === "pointer");
+    // Use a task, not a microtask: native dispatch can run microtasks between
+    // listeners. Propagation flags are reset when dispatch finishes:
+    // https://dom.spec.whatwg.org/#concept-event-dispatch
+    globalThis.setTimeout(() => {
+      void globalThis.openai.callTool("__codex_inline_visualization_click__", {
+        ...(widgetControl ? {widgetControl: true} : {}),
+        isInteractive: isInteractiveTarget || event.defaultPrevented ||
+          (event.bubbles && !bubbledClicks.has(event)),
+      }).catch(() => {});
+    }, 0);
+  }, { capture: true });
+})();
+</script>
+<script>
+(() => {
+  const handlesArrows = (element) => element.matches('input, textarea, select, [role="slider"], [role="spinbutton"], [role="combobox"], [role="listbox"], [role="grid"], [role="tree"], [role="tablist"], [role="menu"]') ||
+    (element.scrollWidth > element.clientWidth && ["auto", "scroll"].includes(globalThis.getComputedStyle(element).overflowX));
+  globalThis.addEventListener("keydown", (event) => {
+    if (event.isComposing || event.altKey || event.ctrlKey || event.metaKey ||
+      event.shiftKey || !["ArrowLeft", "ArrowRight", "Escape"].includes(event.key)) {
+      return;
+    }
+    const elements = event.composedPath().filter((node) => node instanceof HTMLElement);
+    if (event.key !== "Escape" && (globalThis.openai?.displayMode !== "fullscreen" ||
+      elements[0]?.matches(":read-write") || elements.some(handlesArrows))) { return; }
+    // Let the widget handle the key before forwarding it across the sandbox.
+    globalThis.setTimeout(() => {
+      if (!event.defaultPrevented && globalThis.openai?.displayMode === "fullscreen") {
+        void globalThis.openai.callTool("__codex_inline_visualization_preview_key__", {
+          key: event.key,
+        }).catch(() => {});
+      }
+    }, 0);
+  });
+})();
+</script>
+
+
+
+
+
+
+
+
+<script>
+(() => {
+  const contentRange = document.createRange();
+  let waitingForStreamRoot = false ? document.querySelector("main") : null;
+  const markStreamReady = () => {
+    waitingForStreamRoot = null;
+    globalThis.removeEventListener("openai:set_globals", onStreamGlobals);
+    void globalThis.openai.callTool("__codex_inline_visualization_ready__", {}).catch(() => {});
+  };
+  const onStreamGlobals = (event) => {
+    const update = event.detail?.globals?.__appBlockStream;
+    if (update?.isFinal) {
+      markStreamReady();
+    } else if (update != null) {
+      scheduleHeightReport();
+    }
+  };
+  const measureChild = (child, bodyStyle) => {
+    const rect = child.getBoundingClientRect();
+    // Child margins can collapse above the root without adding to its height.
+    // The host adds body padding separately.
+    return Math.max(child.scrollHeight, rect.height) + Math.max(
+      0,
+      rect.top - document.body.getBoundingClientRect().top - parseFloat(bodyStyle.paddingTop),
+    );
+  };
+  let previousMeasurement = null;
+  let lastReportedHeight;
+  let heightReportTimer = null;
+  const reportHeight = () => {
+    const bodyChildren = Array.from(document.body.children).filter(
+      (element) =>
+        element.tagName !== "SCRIPT" &&
+        element.tagName !== "STYLE" &&
+        element.getAttribute("role") !== "tooltip",
+    );
+    const bodyStyle = globalThis.getComputedStyle(document.body);
+    const viewportWidth = globalThis.innerWidth;
+    const gutter = 2 * parseFloat(bodyStyle.getPropertyValue("--visualize-paint-gutter"));
+    // Follow the host inset even when the guest adds its own body padding.
+    const pageInset = parseFloat(bodyStyle.getPropertyValue("--page-content-inline-inset"));
+    const inlinePadding = Number.isFinite(pageInset) ? 2 * pageInset : gutter;
+    const contentWidth = Math.max(0, Math.round(viewportWidth - (
+      Number.isFinite(inlinePadding) ? inlinePadding : parseFloat(bodyStyle.paddingLeft) + parseFloat(bodyStyle.paddingRight)
+    )));
+    let contentHeight;
+    if (bodyChildren.length === 0) {
+      contentRange.selectNodeContents(document.body);
+      contentHeight = contentRange.getBoundingClientRect().height;
+    } else if (bodyChildren.length === 1) {
+      contentHeight = measureChild(bodyChildren[0], bodyStyle);
+    } else {
+      const bodyTop = document.body.getBoundingClientRect().top;
+      contentHeight = Math.max(
+        ...bodyChildren.map(
+          (bodyChild) => bodyChild.getBoundingClientRect().bottom - bodyTop,
+        ),
+      );
+    }
+    // A short first line is drawable before the chart is tall enough for a graphical preview.
+    // Check before deduplicating height: text can arrive inside a fixed-height empty box.
+    if (waitingForStreamRoot != null && contentWidth > 0 && (
+      contentHeight >= 32 ||
+      (contentHeight > 0 && waitingForStreamRoot.innerText.trim() !== "")
+    )) {
+      markStreamReady();
+    }
+    const viewportHeight = globalThis.innerHeight;
+    const previous = previousMeasurement;
+    const sameWidth = viewportWidth === previous?.viewportWidth && contentWidth === previous.contentWidth;
+    // At fractional zoom, innerHeight and CSS heights can round a pixel apart.
+    const matchesViewport = (height) => Math.abs(height - viewportHeight) <= 1;
+    const root = bodyChildren.length === 1 ? bodyChildren[0] : null;
+    const minimum = root && parseFloat(globalThis.getComputedStyle(root).minHeight);
+    let initialMinimum = matchesViewport(minimum) ? minimum : null;
+    let tracksViewportHeight = false;
+    if (
+      lastReportedHeight > 0 &&
+      initialMinimum != null &&
+      root === previous?.root &&
+      previous.initialMinimum != null
+    ) {
+      // Keep the same minimum while waiting for the host to resize the frame
+      // and when it acknowledges our height with the paint gutter added.
+      if (gutter > 0 && (
+        viewportHeight === previous.viewportHeight ||
+        matchesViewport(Math.ceil(lastReportedHeight) + gutter)
+      )) {
+        initialMinimum = previous.initialMinimum;
+        // A width-based minimum can match the viewport during a drag. Wait
+        // for a height-only resize before treating the match as feedback.
+        tracksViewportHeight = previous.tracksViewportHeight ||
+          (sameWidth && !matchesViewport(previous.viewportHeight));
+      }
+    }
+    previousMeasurement = {
+      contentHeight, contentWidth, viewportHeight, viewportWidth, root, initialMinimum, tracksViewportHeight,
+    };
+
+    // Measure wrapped content at the original minimum. Also correct any
+    // growth reported before the first height-only resize.
+    if (tracksViewportHeight && !matchesViewport(initialMinimum) && matchesViewport(contentHeight)) {
+      if (sameWidth && (previous.tracksViewportHeight || previous.viewportHeight === initialMinimum)) {
+        return;
+      }
+      const authoredStyle = root.getAttribute("style");
+      root.setAttribute("style", root.style.cssText + " min-height: " + initialMinimum + "px !important;");
+      try {
+        contentHeight = measureChild(root, bodyStyle);
+      } finally {
+        if (authoredStyle == null) {
+          root.removeAttribute("style");
+        } else {
+          root.setAttribute("style", authoredStyle);
+        }
+      }
+      if (sameWidth && contentHeight === lastReportedHeight) {
+        return;
+      }
+    } else if (
+      sameWidth &&
+      contentHeight - previous.contentHeight === viewportHeight - previous.viewportHeight
+    ) {
+      return;
+    }
+    lastReportedHeight = contentHeight;
+    void globalThis.openai
+      .callTool(
+        "__codex_inline_visualization_height__",
+        { height: contentHeight, width: contentWidth },
+      )
+      .catch(() => {});
+  };
+  const scheduleHeightReport = () => {
+    if (heightReportTimer != null) {
+      return;
+    }
+    // Offscreen frames can suspend animation callbacks while their content loads.
+    heightReportTimer = globalThis.setTimeout(() => {
+      heightReportTimer = null;
+      reportHeight();
+    }, 0);
+  };
+
+  const resizeObserver = new ResizeObserver(scheduleHeightReport);
+  const observeBodyChildren = () => {
+    for (const element of document.body.children) {
+      resizeObserver.observe(element);
+    }
+  };
+  resizeObserver.observe(document.body);
+  observeBodyChildren();
+  new MutationObserver(() => {
+    observeBodyChildren();
+    scheduleHeightReport();
+  }).observe(document.body, {
+    childList: true,
+    subtree: true,
+    attributes: true,
+    attributeFilter: ["style", "class", "height", "width"],
+  });
+  globalThis.addEventListener("resize", scheduleHeightReport);
+  if (waitingForStreamRoot != null) {
+    globalThis.addEventListener("openai:set_globals", onStreamGlobals);
+    if (globalThis.openai?.__appBlockStream?.isFinal) {
+      markStreamReady();
+    }
+  }
+  reportHeight();
+})();
+</script>
+<style>
+html, body {
+  scrollbar-width: none !important;
+  
+}
+html::-webkit-scrollbar, body::-webkit-scrollbar { display: none !important; }
+</style>
+
+</body></html>
