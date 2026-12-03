@@ -149,7 +149,7 @@ function build(){
   app.innerHTML=h+`<footer data-e>© ${SITE.year} ${SITE.team} · Feito com MDF e muita persistência</footer>`;
 }
 try{const s=localStorage.getItem(KEY);if(s){const d=JSON.parse(s);if(d.html.indexOf('id="robotViewer"')<0)throw 0;app.innerHTML=d.html;if(d.accent)setAccent(d.accent);if(d.theme)document.documentElement.dataset.theme=d.theme}else if(!app.children.length)build()}catch(e){if(!app.children.length)build()}
-ensureButtons();ensureMotion();ensureFiles();
+ensureButtons();ensureMotion();
 
 /* ===================================================================
    RECEBEDOR UNIVERSAL DE ARQUIVOS  (window.TB)
@@ -190,6 +190,7 @@ const TB=window.TB={
   }
 };
 const fmtSize=n=>n<1024?n+" B":n<1048576?(n/1024).toFixed(1)+" KB":(n/1048576).toFixed(1)+" MB";
+ensureFiles(); // só aqui, depois de TB, TEXT_EXT e fmtSize existirem
 function renderFileList(){
   const box=$("#fileList");if(!box)return;
   box.innerHTML="";
