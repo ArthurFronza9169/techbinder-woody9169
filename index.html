@@ -40,13 +40,34 @@ h3{margin:0 0 6px;color:var(--accent)}
 .addc{display:none;margin-top:14px;font:inherit;font-size:.9rem;background:none;color:var(--accent);border:2px dashed var(--accent);border-radius:var(--radius);padding:8px 16px;cursor:pointer}
 .editing .addc{display:inline-block}
 .del{display:none;float:right;border:0;background:#c0392b;color:#fff;border-radius:6px;cursor:pointer}
+.mvbox{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));align-items:center;margin-top:18px}
+.mvbox svg{width:100%;max-width:420px;margin:auto;background:var(--surface);border:1px solid var(--line);border-radius:14px}
+.mvbtns{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.mvb{font:inherit;font-size:.9rem;padding:8px 16px;border-radius:99px;border:1px solid var(--accent);background:var(--surface);color:var(--text);cursor:pointer}
+.mvb.p{background:var(--accent);color:#fff}
+#mvCap{min-height:3em;color:var(--muted)}
 [hidden]{display:none!important}
 .modal{position:fixed;inset:0;z-index:60;background:#000a;display:flex;align-items:center;justify-content:center;padding:20px}
 .modal>div{background:var(--surface);border-radius:var(--radius);padding:18px;width:min(720px,100%)}
 .modal textarea{width:100%;height:45vh;font:12px monospace;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:8px}
 .modal button{font:inherit;margin:8px 8px 0 0;padding:7px 14px;border-radius:99px;border:1px solid var(--line);background:var(--accent);color:#fff;cursor:pointer}
 footer{text-align:center;color:var(--muted);padding:30px}
+
+/* ===== VISUALIZADOR 3D E SUBSISTEMAS INTERATIVOS ===== */
+.model-panel{margin:20px 0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.model-head{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:12px}
+.model-head p{margin:0;color:var(--muted);font-size:.9rem}
+.model-actions{display:flex;gap:8px;flex-wrap:wrap}
+.model-actions button,.sub-tabs button{font:inherit;border:1px solid var(--line);border-radius:999px;padding:8px 13px;background:var(--surface);color:var(--text);cursor:pointer}
+.model-actions button.primary,.sub-tabs button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:white}
+model-viewer{display:block;width:100%;height: min(65vh,560px);min-height:320px;background:var(--bg);border-radius:12px;--poster-color:transparent}
+.model-help{font-size:.82rem;color:var(--muted);margin:10px 2px 0}
+.sub-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 12px}
+.sub-info{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;min-height:100px}
+.sub-info h3{margin:0 0 6px}.sub-info p{margin:0;color:var(--muted)}
+
 </style>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js"></script>
 </head>
 <body>
 <header id="nav"></header>
@@ -59,6 +80,7 @@ footer{text-align:center;color:var(--muted);padding:30px}
   <button id="bReset">↺ Redefinir</button>
 </div>
 <input type="file" id="file" accept="image/*" hidden>
+<input type="file" id="modelFile" accept=".glb,.gltf,model/gltf-binary,model/gltf+json" hidden>
 <div class="modal" id="exp" hidden><div><h3>Exportar o site com suas edições</h3><p>Copie todo o código abaixo, cole num arquivo chamado <b>index.html</b> e suba no Netlify Drop ou no GitHub Pages.</p><textarea id="expT" readonly></textarea><button id="expC">Copiar tudo</button><button id="expX">Fechar</button></div></div>
 <script>
 /* ===== CONTEÚDO: edite aqui ou clique em “Editar” na página ===== */
@@ -95,12 +117,45 @@ function build(){
     if(s.steps)h+=s.steps.map(c=>`<div class="step"><h3 data-e>${c[0]}</h3><p data-e>${c[1]}</p></div>`).join("")+ph("Foto ou vídeo da etapa");
     h+=`<button class="addc">＋ Adicionar card nesta seção</button></section>`;
   });
-  h+=`<section id="subsistemas"><h2 data-e>Subsistemas</h2><p class="lead" data-e>O robô por dentro, parte por parte.</p></section>`;
+  h+=`<section id="subsistemas"><h2 data-e>Subsistemas</h2><p class="lead" data-e>Explore o Woody em 3D e selecione um subsistema para conhecer sua função.</p>
+    <div class="model-panel">
+      <div class="model-head"><div><h3>Modelo 3D do Woody</h3><p>Gire, aproxime e explore o robô.</p></div>
+        <div class="model-actions"><button type="button" class="primary" id="loadRobot">Carregar modelo GLB</button><button type="button" id="resetRobot">Reiniciar câmera</button></div>
+      </div>
+      <model-viewer id="robotViewer" alt="Modelo 3D do robô Woody" camera-controls touch-action="pan-y" interaction-prompt="auto" shadow-intensity="1" exposure="1" environment-image="neutral" loading="eager"></model-viewer>
+      <p class="model-help" id="modelStatus">Selecione o arquivo GLB do Woody para iniciar a visualização. O arquivo permanece no seu computador.</p>
+      <div class="sub-tabs" role="group" aria-label="Selecionar subsistema">
+        ${SITE.subs.map((s,i)=>`<button type="button" class="sub-tab" data-sub="${s.id}" aria-pressed="${i===0}">${s.title}</button>`).join("")}
+      </div>
+      <div class="sub-info" id="subInfo"><h3>${SITE.subs[0].title}</h3><p>${SITE.subs[0].text}</p></div>
+    </div></section>`;
   SITE.subs.forEach(s=>{h+=`<section id="${s.id}"><div class="card"><h3 data-e>${s.title}</h3><p data-e>${s.text}</p>${ph("Imagem do "+s.title)}</div><button class="addc">＋ Adicionar card nesta seção</button></section>`});
   app.innerHTML=h+`<footer data-e>© ${SITE.year} ${SITE.team} · Feito com MDF e muita persistência</footer>`;
 }
-try{const s=localStorage.getItem(KEY);if(s){const d=JSON.parse(s);app.innerHTML=d.html;if(d.accent)setAccent(d.accent);if(d.theme)document.documentElement.dataset.theme=d.theme}else if(!app.children.length)build()}catch(e){if(!app.children.length)build()}
-ensureButtons();
+try{const s=localStorage.getItem(KEY);if(s){const d=JSON.parse(s);if(d.html.indexOf('id="robotViewer"')<0)throw 0;app.innerHTML=d.html;if(d.accent)setAccent(d.accent);if(d.theme)document.documentElement.dataset.theme=d.theme}else if(!app.children.length)build()}catch(e){if(!app.children.length)build()}
+ensureButtons();ensureMotion();
+function ensureMotion(){
+  const old=document.getElementById('mecanismos');if(old)old.remove();
+  const sec=document.createElement('section');sec.id='mecanismos';
+  sec.innerHTML=`<h2 data-e>Woody em movimento</h2><p class='lead' data-e>Mexa em cada mecanismo ou veja tudo funcionando junto.</p><div class='mvbox'><svg viewBox='0 0 400 320'><rect x='95' y='60' width='210' height='210' rx='8' fill='#8a5a2b' stroke='#4a2f14' stroke-width='3'/><rect x='78' y='75' width='14' height='40' rx='4' fill='#333'/><rect x='78' y='145' width='14' height='40' rx='4' fill='#333'/><rect x='78' y='215' width='14' height='40' rx='4' fill='#333'/><rect x='308' y='75' width='14' height='40' rx='4' fill='#333'/><rect x='308' y='145' width='14' height='40' rx='4' fill='#333'/><rect x='308' y='215' width='14' height='40' rx='4' fill='#333'/><rect x='70' y='45' width='260' height='240' rx='16' fill='none' stroke='#1f3fff' stroke-width='14'/><g id='mvSp'><circle cx='200' cy='150' r='42' fill='#d9c9a8' stroke='#4a2f14' stroke-width='3'/><circle cx='200' cy='126' r='13' fill='#8e44ad'/><circle cx='221' cy='162' r='13' fill='#27ae60'/><circle cx='179' cy='162' r='13' fill='#8e44ad'/></g><g id='mvIn'><rect x='105' y='62' width='8' height='48' fill='#444'/><rect x='287' y='62' width='8' height='48' fill='#444'/><rect x='105' y='62' width='190' height='10' rx='2' fill='#5a3a1a' stroke='#2a1a0a' stroke-width='2'/></g><circle cx='200' cy='235' r='26' fill='#6b4423' stroke='#1e2a1e' stroke-width='3'/><g id='mvTu'><rect x='194' y='190' width='12' height='45' rx='3' fill='#222'/><circle cx='192' cy='192' r='6' fill='#27ae60'/><circle cx='208' cy='192' r='6' fill='#27ae60'/></g><circle id='mvBall' cx='200' cy='235' r='7' fill='#8e44ad' opacity='0'/></svg><div><div class='mvbtns'><button class='mvb p' id='bAll'>▶ Animação completa</button><button class='mvb' id='bStep'>⏭ Próximo passo</button><button class='mvb' id='bRst'>↺ Reiniciar</button></div><p id='mvCap'>Clique em “Próximo passo” para ver um mecanismo por vez.</p><div class='mvbtns'><button class='mvb' id='mvI'>Abrir/fechar intake</button><button class='mvb' id='mvS'>Girar spindexer</button><button class='mvb' id='mvF'>Lançar</button></div><label>Torreta: <input type='range' id='mvT' min='-90' max='90' value='0'></label></div></div>`;
+  const ref=document.getElementById('subsistemas');if(ref)app.insertBefore(sec,ref);else app.appendChild(sec);
+  const nv=$('#nav');if(nv&&nv.innerHTML.indexOf('#mecanismos')<0)nv.insertAdjacentHTML('beforeend','<a href="#mecanismos">Mecanismos</a>');
+  const g=q=>sec.querySelector(q);let S={t:0,i:0,s:0},busy=false,n=0;
+  const draw=()=>{g('#mvIn').setAttribute('transform',`translate(0 ${-45*S.i})`);g('#mvSp').setAttribute('transform',`rotate(${S.s} 200 150)`);g('#mvTu').setAttribute('transform',`rotate(${S.t} 200 235)`);g('#mvT').value=S.t};
+  const tw=(k,to,ms)=>new Promise(r=>{const f0=S[k],t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/ms),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;S[k]=f0+(to-f0)*e;draw();p<1?requestAnimationFrame(f):r()})(t0)});
+  const shoot=()=>new Promise(r=>{const b=g('#mvBall'),ang=S.t*Math.PI/180,t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/700),d=p*170;b.setAttribute('cx',200+d*Math.sin(ang));b.setAttribute('cy',235-d*Math.cos(ang));b.setAttribute('opacity',1-p);p<1?requestAnimationFrame(f):r()})(t0)});
+  const run=async fn=>{if(busy)return;busy=true;await fn();busy=false};
+  const cap=t=>{g('#mvCap').textContent=t};
+  const steps=[['1/4 · O intake abre para receber a peça.',()=>tw('i',1,600)],['2/4 · O spindexer gira e posiciona a peça.',()=>tw('s',S.s+120,700)],['3/4 · A torreta gira e mira no alvo.',()=>tw('t',40,700)],['4/4 · A peça é lançada. ✔ Fim do ciclo.',()=>shoot()]];
+  g('#bStep').onclick=()=>run(async()=>{cap(steps[n][0]);await steps[n][1]();n=(n+1)%steps.length});
+  g('#bAll').onclick=()=>run(async()=>{cap('Animação completa: todos os mecanismos juntos.');await Promise.all([tw('i',1,800),tw('s',S.s+360,1600),tw('t',40,1200)]);await shoot();await tw('i',0,500);await tw('t',0,600);cap('Pronto! Ciclo completo.')});
+  g('#bRst').onclick=()=>{if(busy)return;S={t:0,i:0,s:0};n=0;g('#mvBall').setAttribute('opacity',0);cap('Reiniciado.');draw()};
+  g('#mvI').onclick=()=>run(()=>tw('i',S.i>.5?0:1,500));
+  g('#mvS').onclick=()=>run(()=>tw('s',S.s+120,600));
+  g('#mvF').onclick=()=>run(shoot);
+  g('#mvT').oninput=e=>{if(!busy){S.t=+e.target.value;draw()}};
+  draw();
+}
 function ensureButtons(){
   if(!$("#nav").children.length){const n=[["equipe","Equipe"],["woody","Woody"],["inicio","In\u00edcio"],["meio","Meio"],["fim","Fim"],["sub-drivetrain","Subsistemas"]];$("#nav").innerHTML=`<b>TechBinder ${SITE.year}</b>`+n.map(x=>`<a href="#${x[0]}">${x[1]}</a>`).join("")}
   app.querySelectorAll("section").forEach(s=>{if(!s.querySelector(".addc")){const b=document.createElement("button");b.className="addc";b.textContent="\uff0b Adicionar card nesta se\u00e7\u00e3o";s.appendChild(b)}});
@@ -117,10 +172,30 @@ $("#bEdit").onclick=toggle;
 $("#cAccent").oninput=e=>{setAccent(e.target.value);save()};
 $("#bTheme").onclick=()=>{const r=document.documentElement,d=r.dataset.theme==="dark"||(!r.dataset.theme&&matchMedia("(prefers-color-scheme:dark)").matches);r.dataset.theme=d?"light":"dark";save()};
 $("#bReset").onclick=()=>{if(confirm("Apagar todas as edições e voltar ao conteúdo original?")){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}};
-$("#bExp").onclick=()=>{if(editing)toggle();const c=document.documentElement.cloneNode(true);c.querySelector("#exp").remove();c.querySelector("body").classList.remove("editing");const t=$("#expT");t.value="<!DOCTYPE html>\n"+c.outerHTML;$("#exp").hidden=false;t.select()};
+$("#bExp").onclick=()=>{if(editing)toggle();const c=document.documentElement.cloneNode(true);const cm=c.querySelector("#exp");if(cm)cm.hidden=true;c.querySelector("body").classList.remove("editing");const rv=c.querySelector("#robotViewer");if(rv){rv.removeAttribute("src");rv.removeAttribute("data-object-url");rv.removeAttribute("ar-status")}const ms=c.querySelector("#modelStatus");if(ms)ms.textContent="Selecione o arquivo GLB do Woody para iniciar a visualiza\u00e7\u00e3o. O arquivo permanece no seu computador.";const t=$("#expT");t.value="<!DOCTYPE html>\n"+c.outerHTML;$("#exp").hidden=false;t.select()};
 $("#expC").onclick=()=>{$("#expT").select();try{document.execCommand("copy");$("#expC").textContent="Copiado ✓"}catch(e){}};
 $("#expX").onclick=()=>{$("#exp").hidden=true};
 function add(ref,where){ref.insertAdjacentHTML(where,card("Novo título","Novo texto"));const n=where==="afterend"?ref.nextElementSibling:ref.lastElementChild;n.querySelectorAll("[data-e]").forEach(x=>x.contentEditable=true);n.scrollIntoView({block:"center"})}
+// Controles do visualizador 3D e navegação dos subsistemas
+const lr=$("#loadRobot");if(lr)lr.onclick=()=>$("#modelFile").click();
+$("#modelFile").onchange=e=>{
+  const f=e.target.files[0]; if(!f)return;
+  const viewer=$("#robotViewer");
+  if(viewer.dataset.objectUrl)URL.revokeObjectURL(viewer.dataset.objectUrl);
+  const url=URL.createObjectURL(f); viewer.dataset.objectUrl=url; viewer.src=url;
+  $("#modelStatus").textContent=`Modelo carregado: ${f.name}. Use o mouse ou toque para girar e a roda/gesto para aproximar.`;
+  if(!customElements.get('model-viewer'))$("#modelStatus").textContent='O visualizador 3D n\u00e3o carrega dentro do Claude. Abra esta p\u00e1gina pelo GitHub ou pelo arquivo baixado.';
+};
+const rr=$("#resetRobot");if(rr)rr.onclick=()=>{const v=$("#robotViewer");v.cameraOrbit="auto auto auto";v.fieldOfView="auto";};
+app.addEventListener("click",e=>{
+  const tab=e.target.closest(".sub-tab");
+  if(tab){
+    const sub=SITE.subs.find(x=>x.id===tab.dataset.sub); if(!sub)return;
+    app.querySelectorAll(".sub-tab").forEach(b=>b.setAttribute("aria-pressed",String(b===tab)));
+    $("#subInfo").innerHTML=`<h3>${sub.title}</h3><p>${sub.text}</p>`;
+  }
+});
+
 app.addEventListener("click",e=>{
   if(!editing)return;
   const t=e.target;
